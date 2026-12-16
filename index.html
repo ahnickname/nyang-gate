@@ -600,7 +600,7 @@ document.fonts.load('12px Galmuri11').then(()=>document.fonts.load('700 12px Gal
 const X={set:{},fan:[],clips:[],notes:[],rank:[]};let artMode='ld',fanI=0;
 function xDate(d){d=String(d||'').trim();let m=d.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=d.match(/^(\d{1,2})\D+(\d{1,2})$/);return m?m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0'):''}
 async function loadExtra(id){const tab=async(name,need)=>{try{const t=await (await fetch('https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:csv&headers=1&sheet='+encodeURIComponent(name))).text();const rows=parseCSV(t).filter(r=>r.some(x=>x.trim()));const head=(rows[0]||[]).map(s=>s.trim());if(need.some(n=>head.indexOf(n)<0))return null;return rows.slice(1).map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]||'').trim());return o})}catch(e){return null}};
-  const [st,fa,cl,no,rk]=await Promise.all([tab('설정',['항목','내용']),tab('팬아트',['그린이','그림 주소']),tab('영상',['제목','주소']),tab('방명록',['이름','쪽지']),tab('순위',['이름','점수'])]);
+  const [st,fa,cl,no,rk]=await Promise.all([tab('설정',['항목','내용']),tab('팬아트',['그린이','그림 주소']),tab('영상',['제목','주소']),null,tab('순위',['이름','점수'])]);
   if(st){X.set={};st.forEach(r=>{if(r['항목'])X.set[r['항목'].replace(/\s+/g,'')]=r['내용']})}
   if(fa)X.fan=fa.filter(r=>safeUrl(r['그림 주소'])).map(r=>({by:r['그린이'],img:safeUrl(r['그림 주소']),url:safeUrl(r['글 주소']||'')})).reverse();
   if(cl)X.clips=cl.filter(r=>r['제목']&&safeUrl(r['주소'])).map(r=>({t:r['제목'],url:safeUrl(r['주소'])}));
@@ -615,15 +615,14 @@ function xLink(u,t){return u?`<a href="${esc(u)}" target="_blank" rel="noopener"
   const g=$('p-game');if(g){if(getComputedStyle(g).position==='static')g.style.position='relative';const b=document.createElement('button');b.id='gRank';b.className='pxb';b.textContent='순위';b.onclick=xRank;g.appendChild(b)}})();
 let wordSaid=false;function xWord(){const t=xs('이번주한마디'),w=$('word');w.innerHTML=t?'<b>이번 주 한마디</b>'+esc(t):'';const show=()=>{w.classList.toggle('on',!!t&&$('hint').classList.contains('off'))};show();clearInterval(xWord.tm);xWord.tm=setInterval(show,1000);if(t&&!wordSaid){wordSaid=true;setTimeout(()=>{const ch=chars[0];if(!ch.held)say(ch,t.length>22?t.slice(0,21)+'…':t,5000)},2500)}}
 function xRank(){let best=0;try{best=+localStorage.getItem(KEY+'-best')||0}catch(e){}const rows=X.rank.map((r,i)=>`${i+1}등  ${esc(r.n)}  ·  ${r.s}점`).join('\n');xModal('미니게임 순위',(rows||'아직 순위가 없어요. 첫 번째 주인공이 되어 보세요!')+`\n\n내 최고 점수: ${best}점`+(safeUrl(xs('순위주소'))?'\n'+xLink(safeUrl(xs('순위주소')),'점수 자랑하러 가기'):''))}
-function xNotes(){const u=safeUrl(xs('방명록주소'));xModal('방명록',(X.notes.slice(0,8).map(n=>`<b>${esc(n.n)}</b>  ${esc(n.m)}`).join('\n')||'아직 쪽지가 없어요. 첫 쪽지를 남겨 주세요!')+(u?'\n\n'+xLink(u,'쪽지 남기러 가기'):''))}
 function xClips(){xModal('영상 선반',X.clips.slice(0,10).map(c=>xLink(c.url,c.t)).join('\n')||'아직 꽂아 둔 영상이 없어요.')}
 function openFan(){const n=X.fan.length;if(!n)return;const f=X.fan[fanI%n];$('mT').textContent='팬아트 · '+(f.by||'고마운 분')+' ('+(fanI%n+1)+'/'+n+')';$('mP').textContent='';const im=$('mI');im.src=f.img;im.style.display='block';$('modal').classList.add('on','art');fanI++}
 $('mI').onclick=()=>artMode==='fan'?openFan():openArt();
 function cdInfo(){const d=xDate(xs('카운트다운날짜'));if(!/^\d{4}-/.test(d))return null;const a=new Date(d+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);const left=Math.round((a-n)/864e5);return left<0?null:{left,d,title:xs('카운트다운제목')||'특별한 날'}}
 function bdayOn(){const b=xDate(xs('생일'));if(!b)return false;const md=b.slice(-5),n=new Date();for(let i=0;i<=3;i++){const x=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);if(String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')===md)return true}return false}
 function wxNow(){const s=xs('날씨');if(/비/.test(s))return 'rain';if(/눈/.test(s))return 'snow';if(/맑/.test(s))return '';const n=new Date(),mo=n.getMonth()+1;if(mo===12||mo<=2)return 'snow';return (n.getFullYear()*372+mo*31+n.getDate())*7%6===0?'rain':''}
-const XHOT=()=>{const a=[{k:'board',x:336,y:34,w:50,h:36},{k:'shelf',x:214,y:40,w:64,h:22}];if(cdInfo())a.push({k:'cd',x:203,y:131,w:24,h:26});if(isLive(0))a.push({k:'onair',x:26,y:23,w:38,h:11});return a};
-function xClick(h,t){if(h.k==='board'){xNotes();return true}if(h.k==='shelf'){xClips();return true}
+const XHOT=()=>{const a=[{k:'shelf',x:214,y:40,w:64,h:22}];if(cdInfo())a.push({k:'cd',x:203,y:131,w:24,h:26});if(isLive(0))a.push({k:'onair',x:26,y:23,w:38,h:11});return a};
+function xClick(h,t){if(h.k==='shelf'){xClips();return true}
   if(h.k==='cd'){const c=cdInfo();if(c){const p=c.d.split('-');xModal(c.title,(c.left?`D-${c.left}`:'바로 오늘!')+`\n${+p[0]}년 ${+p[1]}월 ${+p[2]}일\n\n문 뒤에서 누군가 기다리고 있어요…`)}return true}
   if(h.k==='onair'){const u=safeUrl(C.members[0].url);if(u)window.open(u,'_blank','noopener');return true}
   if(h.k==='art'){if(h.y<100&&X.fan.length){artMode='fan';openFan();return true}artMode='ld';return false}
@@ -633,8 +632,6 @@ function xCatLines(ls){const n=xs('고양이이름');return n?ls.concat(['내 �
 /* 벽·창 꾸밈(캐릭터 뒤) */
 function fxBack(t){const wx=wxNow();
   if(wx)WIN.forEach((w,wi)=>{if(curt[wi])return;for(let i=0;i<(wx==='snow'?9:12);i++){if(wx==='snow'){const x=w.x+1+((i*37+Math.sin(t/900+i)*3+t/260*(1+i%3)*.4)%(w.w-2)+w.w-2)%(w.w-2),y=w.y+((i*53+t/55*(1+(i%2)*.5))%w.h);px(x,y,1,1,'#fff')}else{const x=w.x+1+(i*29+((t/30)|0)*0)%(w.w-2),y=w.y+((i*41+t/9*(1+(i%3)*.2))%(w.h-3));px(x,y,1,3,'#cfe4fb')}}});
-  /* 방명록 게시판 */
-  px(336,34,50,36,INK);px(338,36,46,32,'#d9a877');px(338,36,46,1,'#e9c39a');const nc=['#fff3a0','#ffd0de','#cfeedd','#d9ccff','#cfe4fb','#fff'];const k=Math.min(6,Math.max(1,X.notes.length));for(let i=0;i<k;i++){const x=341+(i%3)*14,y=39+((i/3)|0)*14;px(x,y,11,11,X.notes.length?nc[i%6]:'#f0dcc0');px(x+5,y,1,1,'#ff4f6d');if(X.notes.length){px(x+2,y+4,7,1,'#b9a6c4');px(x+2,y+7,5,1,'#b9a6c4')}}
   /* 카운트다운 달력 */
   const cd=cdInfo();if(cd){px(203,131,24,26,INK);px(205,133,20,22,'#fff8ef');px(205,133,20,6,'#ff4f6d');px(209,131,2,4,'#8d8197');px(219,131,2,4,'#8d8197');c.save();c.fillStyle=INK;c.font="8px 'Galmuri9'";c.textAlign='center';c.textBaseline='alphabetic';c.fillText(cd.left?'D-'+cd.left:'오늘',215,151);c.restore()}
   /* 12월 트리 (2층) */

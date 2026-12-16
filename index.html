@@ -392,7 +392,7 @@ function drawCat(e,t){const K='#2b2533',K2='#5b4f68',Y='#ffe066',PK='#ff9db8',w=
   e.box={x:ox-2,y:oy-3,w:w+4,h:h+5}}
 function drawMouse(t){if(!mouse)return;const x=Math.round(mouse.x),y=FY[0]-6,f=Math.floor(t/100)%2;c.save();if(mouse.dir>0){c.translate(x+12,0);c.scale(-1,1);c.translate(-x,0)}px(x,y+1,8,4,'#9a8fa6');px(x+1,y,3,2,'#9a8fa6');px(x+1,y,1,1,'#ffb3c7');px(x,y+2,1,1,INK);px(x+8,y+3,4,1,'#9a8fa6');px(x+1+f*3,y+5,2,1,INK);c.restore();mouse.box={x:x-3,y:y-4,w:18,h:12}}
 function frame(t){const dt=Math.min(50,t-(frame.lt||t));frame.lt=t;step(t,dt);room(t);
-  [...ents].sort((a,b)=>(a.cat?1:0)-(b.cat?1:0)||a.y-b.y).forEach(e=>e.cat?drawCat(e,t):drawChar(e,t));drawMouse(t);
+  [...ents].sort((a,b)=>(a.cat?1:0)-(b.cat?1:0)||a.y-b.y).forEach(e=>e.cat?drawCat(e,t):drawChar(e,t));drawMouse(t);drawToy(t);
   hearts.forEach(h=>{const x=Math.round(h.x),y=Math.round(h.y);px(x,y,2,1,'#ff7fa8');px(x+3,y,2,1,'#ff7fa8');px(x-1,y+1,7,2,'#ff7fa8');px(x,y+3,5,1,'#ff7fa8');px(x+1,y+4,3,1,'#ff7fa8');px(x+2,y+5,1,1,'#ff7fa8')});
   if(skyMode()==='night'&&!lampOn){c.fillStyle='rgba(36,29,74,.34)';c.fillRect(8,12,401,208)}
   placeBubbles();requestAnimationFrame(frame)}
@@ -432,6 +432,16 @@ cv.addEventListener('click',ev=>{if(performance.now()-dragEnd<350)return;const p
   else if(h.k==='art'){openArt()}
   else if(h.k==='bowl'){if(bowlFull)return;bowlFull=true;say(cat,'!',900);cat.pose='sit';goTo(cat,0,BOWL.x-17,tt=>{cat.dir=1;cat.pose='eat';cat.until=tt+3200;say(cat,'냠냠냠',2600);setTimeout(()=>{bowlFull=false;if(cat.pose==='eat')cat.pose='sit'},3200)})}});
 cv.addEventListener('mousemove',ev=>{if(press&&press.drag)return;const p=hitScene(ev);cv.style.cursor=ents.some(e=>inB(p,e.box))?'grab':(mouse&&inB(p,mouse.box))||HOT().some(o=>inB(p,o))?'pointer':'default'});
+let toy=null;
+function drawToy(t){if(!toy)return;if(t>toy.until){toy=null;return}const sw=Math.sin(t/90)*5,x=Math.round(toy.x),y=Math.round(toy.y),hx=x+10,hy=y-30;
+  for(let i=0;i<10;i++)px(hx-i,hy+i*2-20+20,2,2,'#c98a5a');px(hx-1,hy-1,4,4,'#8a5a3a');
+  for(let i=0;i<=8;i++){const k=i/8;px(Math.round(hx-9+ (x-(hx-9))*k+sw*k*Math.sin(k*3.1)),Math.round(hy+18+(y-hy-18)*k),1,2,INK)}
+  const fx=Math.round(x+sw),fy=y;px(fx-2,fy,5,5,INK);px(fx-1,fy+1,3,3,'#ff7fa8');px(fx-4,fy+4,3,5,'#ffd166');px(fx,fy+5,2,6,'#7fd1c8');px(fx+2,fy+4,3,5,'#ff7fa8');
+  if(!cat.held&&!cat.fall&&!cat.hop&&cat.perch==null&&t>(toy.nx||0)){toy.nx=t+450;const fl=toy.y<FY[1]+6?1:0;if(cat.pose==='sleep'||cat.pose==='eat')cat.pose='sit';
+    if(cat.floor===fl&&Math.abs(cat.x-toy.x)<16){cat.dir=toy.x>=cat.x?1:-1;if(t>(toy.sy||0)){toy.sy=t+1500;say(cat,pick(['잡았다냥!','냥냥펀치!','(솜방망이 팡팡)','이건 못 참는다냥','냐아앙!']),1100);hearts.push({x:cat.x-3,y:cat.box.y-6,life:1100})}}
+    else{cat.until=0;goTo(cat,fl,toy.x)}}}
+document.addEventListener('contextmenu',ev=>{if(/INPUT|TEXTAREA|SELECT/.test((ev.target&&ev.target.tagName)||''))return;ev.preventDefault();if(gameOn)return;const p=hitScene(ev),t=performance.now();const nw=!toy;toy={x:Math.max(14,Math.min(W-14,p.x)),y:Math.max(30,Math.min(FY[0]-8,p.y)),until:t+9000};hideHint();if(nw){toast('고양이 장난감 등장! 흔들면 고양이가 쫓아와요');say(cat,'!',700)}});
+document.addEventListener('mousemove',ev=>{if(!toy)return;const p=hitScene(ev);if(p.y<-20||p.y>H+20)return;toy.x=Math.max(14,Math.min(W-14,p.x));toy.y=Math.max(30,Math.min(FY[0]-8,p.y))});
 let keys=[];document.addEventListener('keydown',ev=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;keys.push(ev.key);keys=keys.slice(-4);if(keys.join()==='ArrowUp,ArrowUp,ArrowDown,ArrowDown'&&!gameOn){dance=performance.now()+4000;chars.filter(c=>!hid(c.m)).forEach(ch=>{for(let i=0;i<4;i++)hearts.push({x:ch.x-8+Math.random()*16,y:ch.y-52-Math.random()*10,life:1400})});say(chars[0],'냥냥 댄스!',2500);say(chars[1],'둠칫둠칫',2500)}});
 let artI=0;function showArt(){const n=LD.length;if(!n)return;$('mT').textContent=C.members[0].name+' 앨범 ('+(artI%n+1)+'/'+n+')';$('mP').textContent='';const im=$('mI');im.src=LD[artI%n];im.style.display='block';$('modal').classList.add('on','art')}
 function openArt(){showArt();artI++}

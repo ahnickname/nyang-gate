@@ -208,7 +208,7 @@ body.live .toast{position:absolute;top:auto;bottom:auto;left:417px;top:560px}
   </div></details>
 </div>
 <div class="toast" id="toast"></div>
-<script id="cfg" type="application/json">{"muFrom": "2099-12-31", "sheet": "https://docs.google.com/spreadsheets/d/1OrpzEQEjmTIIxu2p2vmrU8pX8ArDchrims5mYyd9X-Y/edit", "schedule": [], "sub": "웹냥이의 말랑한 집에 어서 와요!", "vids": [{"title": "웹냥이 유튜브 최신 영상", "url": "https://www.youtube.com/channel/UCVxCno9UGhH8nbE8f5oQpzw"}], "news": [{"d": "2026-12-16", "title": "말랑콩떡 팬카페가 문을 열었어요!", "url": ""}]}</script>
+<script id="cfg" type="application/json">{"muFrom": "2099-12-31", "sheet": "https://docs.google.com/spreadsheets/d/1OrpzEQEjmTIIxu2p2vmrU8pX8ArDchrims5mYyd9X-Y/edit", "schedule": [], "sub": "웹냥이의 말랑한 집에 어서 와요!", "vids": [{"title": "웹냥이 최신 영상", "url": "https://www.youtube.com/channel/UCVxCno9UGhH8nbE8f5oQpzw"}, {"title": "웹냥이 지난 영상", "url": "https://www.youtube.com/channel/UCVxCno9UGhH8nbE8f5oQpzw#2"}], "news": [{"d": "2026-12-16", "title": "말랑콩떡 팬카페가 문을 열었어요!", "url": ""}]}</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -222,7 +222,7 @@ const DEF={muFrom:'2099-12-31',subSolo:'웹냥이의 말랑한 집에 어서 와
    {d:'2000-01-01',who:'wn',t:'',title:'',tag:''}],
  sheet:'',
  news:[{d:'2026-12-15',title:'팬카페가 문을 열었어요!',url:''},{d:'2026-12-16',title:'',url:''}],
- vids:[{title:'웹냥이 유튜브 최신 영상',url:'https://www.youtube.com/channel/UCVxCno9UGhH8nbE8f5oQpzw'},{title:'',url:''}],
+ vids:[{title:'웹냥이 최신 영상',url:'https://www.youtube.com/channel/UCVxCno9UGhH8nbE8f5oQpzw'},{title:'웹냥이 지난 영상',url:'https://www.youtube.com/channel/UCVxCno9UGhH8nbE8f5oQpzw#2'},{title:'',url:''}],
  secret:'여기까지 찾아내다니!\n너는 진짜 냥냥 탐정이야 ♡'};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 let BASE;try{BASE=JSON.parse($('cfg').textContent)}catch(e){BASE=null}
@@ -471,7 +471,7 @@ function renderCal(){const now=new Date(),first=new Date(now.getFullYear(),now.g
     cells+=`<div class="c${d.getMonth()!==first.getMonth()?' out':''}${k===today?' today':''}"><b>${d.getDate()}</b>${es.slice(0,3).map(e=>`<div><i style="background:${C.members[memIdx(e.who)].color}"></i>${esc(e.tag==='휴방'?'휴방':(e.title||e.tag||''))}</div>`).join('')}</div>`}
   $('p-cal').innerHTML=`<div class="ph"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><span class="sp"></span>${legend()}<button class="pxb" data-m="-1">◀</button><button class="pxb" data-m="0">이번 달</button><button class="pxb" data-m="1">▶</button></div><div class="cal">${cells}</div>`;
   $('p-cal').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const v=+b.dataset.m;monOff=v?monOff+v:0;renderCal()})}
-function ytEmbed(u){u=String(u||'');const id=ytId(u);if(id)return'https://www.youtube-nocookie.com/embed/'+id;let m=u.match(/[?&]list=([\w-]+)/);if(m)return'https://www.youtube-nocookie.com/embed/videoseries?list='+m[1];m=u.match(/channel\/UC([\w-]{22})/);if(m)return'https://www.youtube-nocookie.com/embed/videoseries?list=UU'+m[1];return''}
+function ytEmbed(u){u=String(u||'');const id=ytId(u);if(id)return'https://www.youtube-nocookie.com/embed/'+id;let m=u.match(/[?&]list=([\w-]+)/);if(m)return'https://www.youtube-nocookie.com/embed/videoseries?list='+m[1];m=u.match(/channel\/UC([\w-]{22})/);if(m){const n=u.match(/#(\d+)$/);return'https://www.youtube-nocookie.com/embed/videoseries?list=UU'+m[1]+(n&&+n[1]>1?'&index='+(+n[1]-1):'')}return''}
 function ytId(u){const m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:''}
 function renderVid(){const vs=C.vids.filter(v=>(v.title||v.url)&&!(hid(1)&&((v.url&&v.url===C.members[1].yt)||(v.title||'').includes(C.members[1].name)))).slice(0,3);$('p-vid').innerHTML=`<h3 class="tag">영상</h3><div class="vids n${vs.length}">${vs.map(v=>{const id=ytEmbed(v.url),u=safeUrl(v.url);
    return`<div class="vid">${id&&!IN_ARTIFACT?`<iframe src="${id}" title="${esc(v.title)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<div class="scr"><canvas width="14" height="14" style="width:28px;height:28px"></canvas>${id?'미리보기에서는 안 나와요<br>올린 대문에서 재생돼요':(u?'이 주소로는 바로 틀 수 없어요':'유튜브 주소를 넣어 주세요')}${u?`<a class="pxb" style="color:var(--ink)" href="${esc(u)}" target="_blank" rel="noopener">유튜브에서 보기</a>`:''}</div>`}<p>${esc(v.title)}</p></div>`}).join('')}</div>`;

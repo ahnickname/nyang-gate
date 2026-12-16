@@ -433,15 +433,17 @@ cv.addEventListener('click',ev=>{if(performance.now()-dragEnd<350)return;const p
   else if(h.k==='bowl'){if(bowlFull)return;bowlFull=true;say(cat,'!',900);cat.pose='sit';goTo(cat,0,BOWL.x-17,tt=>{cat.dir=1;cat.pose='eat';cat.until=tt+3200;say(cat,'냠냠냠',2600);setTimeout(()=>{bowlFull=false;if(cat.pose==='eat')cat.pose='sit'},3200)})}});
 cv.addEventListener('mousemove',ev=>{if(press&&press.drag)return;const p=hitScene(ev);cv.style.cursor=ents.some(e=>inB(p,e.box))?'grab':(mouse&&inB(p,mouse.box))||HOT().some(o=>inB(p,o))?'pointer':'default'});
 let toy=null;
-function drawToy(t){if(!toy)return;if(t>toy.until){toy=null;return}const sw=Math.sin(t/90)*5,x=Math.round(toy.x),y=Math.round(toy.y),hx=x+10,hy=y-30;
-  for(let i=0;i<10;i++)px(hx-i,hy+i*2-20+20,2,2,'#c98a5a');px(hx-1,hy-1,4,4,'#8a5a3a');
-  for(let i=0;i<=8;i++){const k=i/8;px(Math.round(hx-9+ (x-(hx-9))*k+sw*k*Math.sin(k*3.1)),Math.round(hy+18+(y-hy-18)*k),1,2,INK)}
-  const fx=Math.round(x+sw),fy=y;px(fx-2,fy,5,5,INK);px(fx-1,fy+1,3,3,'#ff7fa8');px(fx-4,fy+4,3,5,'#ffd166');px(fx,fy+5,2,6,'#7fd1c8');px(fx+2,fy+4,3,5,'#ff7fa8');
-  if(!cat.held&&!cat.fall&&!cat.hop&&cat.perch==null&&t>(toy.nx||0)){toy.nx=t+450;const fl=toy.y<FY[1]+6?1:0;if(cat.pose==='sleep'||cat.pose==='eat')cat.pose='sit';
-    if(cat.floor===fl&&Math.abs(cat.x-toy.x)<16){cat.dir=toy.x>=cat.x?1:-1;if(t>(toy.sy||0)){toy.sy=t+1500;say(cat,pick(['잡았다냥!','냥냥펀치!','(솜방망이 팡팡)','이건 못 참는다냥','냐아앙!']),1100);hearts.push({x:cat.x-3,y:cat.box.y-6,life:1100})}}
-    else{cat.until=0;goTo(cat,fl,toy.x)}}}
-document.addEventListener('contextmenu',ev=>{if(/INPUT|TEXTAREA|SELECT/.test((ev.target&&ev.target.tagName)||''))return;ev.preventDefault();if(gameOn)return;const p=hitScene(ev),t=performance.now();const nw=!toy;toy={x:Math.max(14,Math.min(W-14,p.x)),y:Math.max(30,Math.min(FY[0]-8,p.y)),until:t+9000};hideHint();if(nw){toast('고양이 장난감 등장! 흔들면 고양이가 쫓아와요');say(cat,'!',700)}});
-document.addEventListener('mousemove',ev=>{if(!toy)return;const p=hitScene(ev);if(p.y<-20||p.y>H+20)return;toy.x=Math.max(14,Math.min(W-14,p.x));toy.y=Math.max(30,Math.min(FY[0]-8,p.y))});
+function drawToy(t){if(!toy)return;if(t>toy.until){toy=null;return}const sw=Math.sin(t/90)*5,x=Math.round(toy.x),y=Math.round(toy.y),tx=x-13,ty=y-24,fx=Math.round(tx+sw),fy=Math.min(FY[0]-11,ty+26);toy.fx=fx;
+  for(let i=0;i<=12;i++)px(Math.round(x-i*13/12),Math.round(y-i*2),2,2,'#c98a5a');px(x-1,y-2,5,5,INK);px(x,y-1,3,3,'#8a5a3a');
+  for(let i=0;i<=8;i++){const k=i/8;px(Math.round(tx+sw*k*k),Math.round(ty+(fy-ty)*k),1,2,INK)}
+  px(fx-2,fy,5,5,INK);px(fx-1,fy+1,3,3,'#ff7fa8');px(fx-4,fy+4,3,5,'#ffd166');px(fx,fy+5,2,6,'#7fd1c8');px(fx+2,fy+4,3,5,'#ff7fa8');
+  if(t>(toy.nx||0)){toy.nx=t+450;const fl=fy<FY[1]+6?1:0;
+    if(!cat.held&&!cat.fall&&!cat.hop&&cat.perch==null){if(cat.pose==='sleep'||cat.pose==='eat')cat.pose='sit';
+      if(cat.floor===fl&&Math.abs(cat.x-fx)<16){cat.dir=fx>=cat.x?1:-1;if(t>(toy.sy||0)){toy.sy=t+1500;say(cat,pick(['잡았다냥!','냥냥펀치!','(솜방망이 팡팡)','이건 못 참는다냥','냐아앙!']),1100);hearts.push({x:cat.x-3,y:cat.box.y-6,life:1100})}}
+      else{cat.until=0;goTo(cat,fl,fx)}}
+    if(!dance)chars.forEach((ch,ci)=>{if(hid(ch.m)||ch.held||ch.fall||ch.hop||ch.perch!=null||ch.floor!==fl)return;const d=fx-ch.x;if(Math.abs(d)<34){if(!toy['s'+ci]){toy['s'+ci]=1;ch.dir=d>=0?1:-1;say(ch,pick(['나도 해 볼래!','어… 눈이 따라가…','흔들흔들…','그거 내 거 아니야?']),1500)}return}ch.react=null;ch.until=0;goTo(ch,fl,ch.x+Math.sign(d)*9)})}}
+document.addEventListener('contextmenu',ev=>{if(/INPUT|TEXTAREA|SELECT/.test((ev.target&&ev.target.tagName)||''))return;ev.preventDefault();if(gameOn)return;const p=hitScene(ev),t=performance.now();const nw=!toy;toy={x:Math.max(20,Math.min(W-8,p.x)),y:Math.max(34,Math.min(FY[0]-2,p.y)),until:t+9000};hideHint();if(nw){toast('고양이 장난감 등장! 흔들면 고양이가 쫓아와요');say(cat,'!',700)}});
+document.addEventListener('mousemove',ev=>{if(!toy)return;const p=hitScene(ev);if(p.y<-20||p.y>H+20)return;toy.x=Math.max(20,Math.min(W-8,p.x));toy.y=Math.max(34,Math.min(FY[0]-2,p.y))});
 let keys=[];document.addEventListener('keydown',ev=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;keys.push(ev.key);keys=keys.slice(-4);if(keys.join()==='ArrowUp,ArrowUp,ArrowDown,ArrowDown'&&!gameOn){dance=performance.now()+4000;chars.filter(c=>!hid(c.m)).forEach(ch=>{for(let i=0;i<4;i++)hearts.push({x:ch.x-8+Math.random()*16,y:ch.y-52-Math.random()*10,life:1400})});say(chars[0],'냥냥 댄스!',2500);say(chars[1],'둠칫둠칫',2500)}});
 let artI=0;function showArt(){const n=LD.length;if(!n)return;$('mT').textContent=C.members[0].name+' 앨범 ('+(artI%n+1)+'/'+n+')';$('mP').textContent='';const im=$('mI');im.src=LD[artI%n];im.style.display='block';$('modal').classList.add('on','art')}
 function openArt(){showArt();artI++}

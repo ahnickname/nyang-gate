@@ -606,6 +606,8 @@ async function loadExtra(id){const tab=async(name,need)=>{try{const t=await (awa
   if(cl)X.clips=cl.filter(r=>r['제목']&&safeUrl(r['주소'])).map(r=>({t:r['제목'],url:safeUrl(r['주소'])}));
   if(no)X.notes=no.filter(r=>r['쪽지']&&!/숨김|숨기기/.test(r['표시']||'')).map(r=>({n:r['이름']||'익명',m:r['쪽지']})).reverse();
   if(rk)X.rank=rk.map(r=>({n:r['이름'],s:+String(r['점수']).replace(/[^\d.]/g,'')||0})).filter(r=>r.n).sort((a,b)=>b.s-a.s).slice(0,5);
+  const lv=xs('방송중');if(lv){const on=/^(켜짐|켬|켜|on|o|ㅇ|예|방송\s*중)$/i.test(lv);LIVE=Object.assign({},LIVE,{[C.members[0].id]:{live:on,title:''}});overlays();renderLinks()}
+  if(!loadExtra.tm)loadExtra.tm=setInterval(()=>loadExtra(id),120000);
   xWord()}
 function xs(k){return String(X.set[k]||'').trim()}
 function xModal(title,html){$('mI').style.display='none';$('modal').classList.remove('art');$('mT').textContent=title;$('mP').innerHTML=html;$('modal').classList.add('on')}

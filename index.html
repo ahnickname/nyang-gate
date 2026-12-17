@@ -295,7 +295,7 @@ function room(t){const m=skyMode(),night=m==='night';
   px(8,196,401,24,'#e6daf0');px(8,196,401,2,'#fff');px(8,198,401,1,'#d3c3e3');for(let x=20;x<409;x+=24)px(x,200,1,20,'#d3c3e3');
   /* 지붕 들보와 꼬마전구 */
   px(0,0,W,12,WOOD3);px(0,10,W,2,INK);px(0,2,W,1,WOOD);for(let x=6;x<W;x+=22)px(x,4,10,4,WOOD);
-  const bc=['#ff8fb1','#ffd36e','#9fe3c0','#b9a2ff','#8fc7ff'];for(let i=0;i<29;i++){const x=14+i*14,y=14+Math.round(Math.sin(i/28*Math.PI*4)*0)+((i%7===0||i%7===6)?0:(i%7===3?3:2));px(x,13,1,y-13,'#8c6f7d');const on=night||lampOn?Math.sin(t/420+i*1.7)>-.55:false;px(x-1,y,3,3,on?bc[i%5]:shade(bc[i%5],-.25));if(on)px(x,y,1,1,'#fff')}
+  const bc=['#ff8fb1','#ffd36e','#9fe3c0','#b9a2ff','#8fc7ff'];for(let i=0;i<29;i++){const x=14+i*14,y=12;px(x-1,11,3,1,'#8c6f7d');const on=night||lampOn?Math.sin(t/420+i*1.7)>-.55:false;px(x-1,y,3,3,on?bc[i%5]:shade(bc[i%5],-.25));if(on)px(x,y,1,1,'#fff')}
   /* 2층: 방송 책상 */
   windowAt(WIN[0],t,m);curtain(WIN[0],C.members[1].color,curt[0]);
   frameArt(96,40,C.members[0].color,'star');frameArt(120,46,C.members[1].color,'heart');

@@ -835,7 +835,7 @@ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('tabs').querySe
 const gc=$('gc'),g=gc.getContext('2d');g.imageSmoothingEnabled=false;g.scale(2,2);const GW=260,GH=120;let gameOn=false,gp,gItems,gScore,gLife,gT,gNext,gWho=0,gKeys={},gBestV=0;try{gBestV=+localStorage.getItem(KEY+'-best')||0}catch(e){}
 const FISH=["..xxxx.x.",".xccccxcx","xcoccccx.","xcccccccx".slice(0,9),".xccccxcx","..xxxx.x."];FISH[2]="xcoccccxx";
 const CHURU=[".xxx.","xooox","xcccx","xcccx","xcccx","xcccx","xcccx","xcccx",".xxx."];
-const GSTAR=["...x...","..xcx..","xxxcxxx","xcoccx.".slice(0,6)+"x",".xcccx.","xccxccx","xxx.xxx"];
+const GSTAR=["....x....","...xcx...","xxxxcxxxx","xccocccx.".slice(0,8)+"x",".xcccccx.","..xcccx..",".xccxccx.","xccx.xccx","xxx...xxx"];
 function gSlime(t,x){const air=gp&&gp.y>0,oc=c,e={slime:1,cat:1,x:0,y:0,dir:1,pose:'sit',goal:gameOn&&!air?{}:null,held:gameOn&&t<flash,hop:air?{}:null};g.save();g.translate(Math.round(x),Math.round(GH-10-(gp&&gp.y||0)));g.scale(2,2);c=g;try{drawSlime(e,t)}finally{c=oc;g.restore()}if(gp&&gp.puff&&t-gp.puff<260){const k=(t-gp.puff)/260,py=Math.round(GH-10-gp.y+6);g.fillStyle='rgba(255,255,255,'+(.9-k*.8)+')';g.fillRect(Math.round(x-10-k*8),py,5,3);g.fillRect(Math.round(x+5+k*8),py,5,3);g.fillRect(Math.round(x-2),py+2+Math.round(k*4),4,3)}}
 const PEPPER=["..xx.","..x..",".xxx.","xcccx","xcocx","xcccx","xcccx",".xcx.","..x.."];
 function pmap(m,x,y,col,k){m.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch==='.')return;g.fillStyle=ch==='x'?'#4a3358':ch==='o'?'#ffffff':col;g.fillRect(x+xx*k,y+yy*k,k,k)}))}
@@ -877,7 +877,7 @@ function gameBg(t){const m=skyMode(),nt=m==='night',G=(x,y,w,h,col)=>{g.fillStyl
   const gs=sc*100,go=gs%20;for(let x=-go-20;x<GW+20;x+=20){const id=Math.round((x+gs)/20);G(x+3,GH-6,5,1,gc3);G(x+13,GH-3,3,1,gc3);G(x+16,GH-12,1,2,gc3);G(x+18,GH-13,1,3,gc3);if(id%2===0){G(x+8,GH-13,1,3,'#3f8a55');G(x+7,GH-15,3,2,['#ff8fb1','#fff3a0','#ffffff','#c8a6ff'][Math.abs(id/2)%4]);G(x+8,GH-15,1,1,'#ffd36e')}}}
 function drawGame(t,over){gameBg(t);
   const x=gp?gp.x:GW/2;const popK=gWho===0&&!(gameOn&&gMode==='jump')?((gameOn?(t<popT||gItems.some(it=>it.k!=='pepper'&&Math.abs(it.x-x)<26&&it.y>GH-92)):Math.floor(t/520)%3===0)?'_pop1':'_pop0'):'_walk';const im=IM[PFX[gWho]+(gameOn&&t<flash?'_dizzy':popK)];if(im&&im._ok)g.drawImage(im,Math.round(x-im.width/2),Math.round(GH-10-im.height-(gp&&gp.y||0)),im.width,im.height);if(gWho===2)gSlime(t,x);
-  if(gItems)gItems.forEach(it=>{if(it.k==='fish')pmap(FISH,Math.round(it.x-9),Math.round(it.y),'#8fc7ff',2);else if(it.k==='churu'){if(gWho===2)pmap(GSTAR,Math.round(it.x-7),Math.round(it.y+2),'#ffd23e',2);else pmap(CHURU,Math.round(it.x-5),Math.round(it.y),'#ffd36e',2)}else pmap(PEPPER,Math.round(it.x-5),Math.round(it.y),'#ff5a6e',2)});
+  if(gItems)gItems.forEach(it=>{if(it.k==='fish')pmap(FISH,Math.round(it.x-9),Math.round(it.y),'#8fc7ff',2);else if(it.k==='churu'){if(gWho===2)pmap(GSTAR,Math.round(it.x-9),Math.round(it.y),'#ffd23e',2);else pmap(CHURU,Math.round(it.x-5),Math.round(it.y),'#ffd36e',2)}else pmap(PEPPER,Math.round(it.x-5),Math.round(it.y),'#ff5a6e',2)});
 
   $('gMsg').textContent=gameOn?'':(over?`끝! ${gScore}점`+(gScore>=gBestV&&gScore>0?' · 최고 기록!':''):'');
   $('gScore').textContent='점수 '+(gScore||0);$('gLife').textContent=gameOn?'목숨 '+'♥'.repeat(Math.max(0,gLife)):''}

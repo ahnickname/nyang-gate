@@ -127,6 +127,37 @@ a.notice[href]:hover{box-shadow:0 0 0 2px var(--ac)}
 #gTabs button{font:11px 'Galmuri11';padding:3px 9px;cursor:pointer}
 #gTabs button.on{background:var(--ac);color:#fff}
 #p-luck{display:flex;gap:16px}
+#gBig{position:absolute;left:176px;top:3px;z-index:2;font:11px 'Galmuri11';padding:3px 9px;cursor:pointer;display:none}
+#rowG.can #gBig{display:block}
+body.gbig #rowB{display:none}
+body.gbig #gTrack>section{height:592px!important}
+body.gbig #p-rpg,body.gbig #p-esc{flex-direction:column;gap:0;padding:22px 3px 12px}
+body.gbig #rp,body.gbig #ec{order:-1;width:780px;height:360px;flex:none}
+body.gbig #rSide,body.gbig #eSide{width:auto;flex:1;display:grid;grid-template-columns:1.25fr 1fr 170px;grid-template-rows:auto auto auto auto;gap:10px 26px;padding:0 16px;align-items:center;align-content:center}
+body.gbig #rSide p,body.gbig #eSide p{min-height:0;font-size:13px;line-height:1.6}
+body.gbig #rQ,body.gbig #eMsg{grid-column:1;grid-row:1/3}
+body.gbig #rWho{grid-column:1;grid-row:3}
+body.gbig #rSide>.rbar:nth-child(3){grid-column:2;grid-row:1}
+body.gbig #rSide>.rbar:nth-child(4){grid-column:2;grid-row:2}
+body.gbig #rSide>.row:nth-child(5){grid-column:2;grid-row:3}
+body.gbig #rSide>.row:nth-child(6),body.gbig #eSide>.row:nth-child(4){grid-column:3;grid-row:1/4;flex-direction:column;align-items:stretch;margin-top:0!important;gap:8px}
+body.gbig #rSide>.row:nth-child(6) button,body.gbig #eSide>.row:nth-child(4) button{flex:none;text-align:center}
+body.gbig #eSide>.row:nth-child(2){grid-column:2;grid-row:1}
+body.gbig #eInv{grid-column:2;grid-row:2/4}
+.gHelp{display:none}
+body.gbig #rSide .gHelp,body.gbig #eSide .gHelp{display:block;grid-column:1/4;grid-row:4;font-size:12px;opacity:.75;border-top:2px dotted #d9c9b8;padding-top:10px;margin-top:6px}
+.gHelp b{margin-right:8px}
+#p-esc{display:flex;gap:16px}
+#eSide{width:226px;flex:none;display:flex;flex-direction:column;gap:7px}
+#eSide p{margin:0;font-size:12px;line-height:1.5;min-height:72px}
+#eSide .row{display:flex;gap:6px;align-items:center;font-size:12px}#eTime{margin-left:auto;opacity:.7}
+#eInv{display:flex;gap:6px;flex-wrap:wrap;min-height:30px}
+#eInv button{font:11px 'Galmuri11';padding:4px 7px;cursor:pointer;background:#fff;border:0;box-shadow:0 0 0 2px var(--ink)}
+#eInv button.on{background:#ffd36e}
+#eInv i{font-style:normal;font-size:11px;opacity:.6}
+#eStart{flex:1;background:var(--ac);color:#fff;font-weight:700;padding:8px 6px;border:0;cursor:pointer;box-shadow:-2px 0 0 0 var(--ink),2px 0 0 0 var(--ink),0 -2px 0 0 var(--ink),0 2px 0 0 var(--ink)}
+#eStart:hover{background:#ff6b9a}#eHint,#eNew{font-size:11px;padding:4px 7px;cursor:pointer}
+#ec{width:520px;height:240px;box-shadow:0 0 0 3px var(--ink);touch-action:none;margin:3px;cursor:pointer;image-rendering:pixelated}
 #p-rpg{display:flex;gap:16px}
 #rSide{width:226px;flex:none;display:flex;flex-direction:column;gap:7px}
 #rSide p{margin:0;font-size:12px;line-height:1.5;min-height:54px}
@@ -232,10 +263,15 @@ body.live .toast{position:absolute;top:auto;bottom:auto;left:417px;top:560px}
       <div class="rbar"><span>Lv <b id="rLv">1</b></span><i><u id="rExp"></u></i></div>
       <div class="rbar"><span>체력</span><i class="hp"><u id="rHp"></u></i></div>
       <div class="row"><span id="rSt"></span></div>
-      <div class="row" style="margin-top:auto"><button id="rStart">모험 시작!</button><button id="rNew" class="pxb" type="button">처음부터</button></div></div>
+      <div class="row" style="margin-top:auto"><button id="rStart">모험 시작!</button><button id="rNew" class="pxb" type="button">처음부터</button></div><p class="gHelp"><b>조작</b> ← → 키나 화면을 눌러 이동 · 몬스터 가까이 가면 자동 공격 · 멀리 떨어져 쉬면 체력 회복 · 마을에서 점장과 상점은 누르거나 스페이스 키</p></div>
     <canvas id="rp" width="520" height="240" tabindex="-1"></canvas></section>
+  <section class="px card" id="p-esc"><h3 class="tag">미니게임 · 방탈출</h3>
+    <div id="eSide"><p id="eMsg"></p>
+      <div class="row"><b>가방</b><span id="eTime"></span></div><div id="eInv"></div>
+      <div class="row" style="margin-top:auto"><button id="eStart">시작!</button><button id="eHint" class="pxb" type="button">힌트</button><button id="eNew" class="pxb" type="button">처음부터</button></div><p class="gHelp"><b>하는 법</b> 방 안 물건을 눌러 살펴봐요 · 가방의 물건을 누르면 손에 들고, 쓸 곳을 누르면 써요 · 막히면 힌트</p></div>
+    <canvas id="ec" width="520" height="240"></canvas></section>
   <section class="px card" id="p-luck"><h3 class="tag">오늘의 운세</h3><div id="lkSide"><p id="lkTxt"></p></div><canvas id="lk" width="520" height="240"></canvas></section>
-  </div><div id="gTabs"><button type="button" class="pxb on" data-g="0">미니게임</button><button type="button" class="pxb" data-g="1">딱지치기</button><button type="button" class="pxb" data-g="2">모험</button><button type="button" class="pxb" data-g="3">오늘의 운세</button></div></div>
+  </div><button id="gBig" class="pxb" type="button">작게 보기</button><div id="gTabs"><button type="button" class="pxb on" data-g="0">미니게임</button><button type="button" class="pxb" data-g="1">딱지치기</button><button type="button" class="pxb" data-g="2">모험</button><button type="button" class="pxb" data-g="3">방탈출</button><button type="button" class="pxb" data-g="4">오늘의 운세</button></div></div>
   <footer id="foot"></footer>
 </div>
 <button id="edOpen">✎ 고치기</button>
@@ -1132,7 +1168,7 @@ window.__x=X;window.__live=v=>{LIVE=v;overlays()};window.__hh=hideHint;
   /* 가만히 있을 때는 느리게만 그려요(눈 깜빡임) */
   setInterval(()=>{if(st==='idle'&&!raf)draw(performance.now())},400);setInterval(()=>{if(vis&&st==='closed'&&jack())draw(performance.now())},140);let NEXT=-1;
   /* 칸 넘기기 */
-  const tabs=[...document.querySelectorAll('#gTabs button')];function gGo(i){$('gTrack').style.transform='translateX('+(-822*i)+'px)';tabs.forEach(b=>b.classList.toggle('on',+b.dataset.g===i));if(i!==0){try{xQuit()}catch(e){}}vis=tabs[i]&&tabs[i].textContent==='오늘의 운세';window.__gi=i;if(vis)kick()}tabs.forEach(b=>b.onclick=()=>gGo(+b.dataset.g));window.__gGo=gGo;
+  const tabs=[...document.querySelectorAll('#gTabs button')];function gGo(i){$('gTrack').style.transform='translateX('+(-822*i)+'px)';tabs.forEach(b=>b.classList.toggle('on',+b.dataset.g===i));if(i!==0){try{xQuit()}catch(e){}}vis=tabs[i]&&tabs[i].textContent==='오늘의 운세';window.__gi=i;gBigSet();if(vis)kick()}let gSmall=false;function gBigSet(){const can=window.__gi===2||window.__gi===3;$('rowG').classList.toggle('can',can);document.body.classList.toggle('gbig',can&&!gSmall);$('gBig').textContent=gSmall?'크게 보기':'작게 보기'}$('gBig').onclick=()=>{gSmall=!gSmall;gBigSet()};tabs.forEach(b=>b.onclick=()=>gGo(+b.dataset.g));window.__gGo=gGo;
   setTxt();const boot=()=>{draw(performance.now());if(st==='closed')startTick()};boot();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(boot);
   window.__luck={get st(){return st},set next(v){NEXT=v},reset(){st='idle';saved=null;pick_=-1;try{localStorage.removeItem(KEY+'-luck')}catch(e){}setTxt();draw(performance.now())}};
 })();
@@ -1304,6 +1340,71 @@ window.__x=X;window.__live=v=>{LIVE=v;overlays()};window.__hh=hideHint;
   document.querySelectorAll('#gTabs button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(window.__gi===TAB)draw(performance.now())},0)));
   hud();const boot=()=>draw(performance.now());boot();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(boot);
   window.__rpg={get S(){return S},get mons(){return mons},get on(){return on},get dlg(){return dlg},get shop(){return shop},set shop(v){shop=v},update,next,buy,start,enter,keys:()=>keys,stats:()=>({mhp:mhp(),atk:atk(),def:dfn()})};
+})();
+
+/* ---------- 방탈출 ---------- */
+(function(){const cv=$('ec');if(!cv)return;const T=cv.getContext('2d');T.imageSmoothingEnabled=false;const I='#4a3358',TAB=3;
+  const B=(x,y,w,h,col)=>{T.fillStyle=col;T.fillRect(x*2,y*2,w*2,h*2)};
+  const txt=(s,x,y,col,f,al)=>{T.font=f||"11px 'Galmuri9'";T.textAlign=al||'center';T.textBaseline='alphabetic';T.fillStyle=col||I;T.fillText(s,x*2,y*2)};
+  const ITEMS={key1:'작은 열쇠',light:'손전등',fish:'생선 통조림',key2:'문 열쇠'};
+  const PAW=[['#ff7fa8','분홍'],['#ffd36e','노랑'],['#7fd6c2','민트'],['#b9a4e6','보라']],ORDER=[2,3,0,1],CODE='0340';
+  const def=()=>({v:1,on:0,inv:[],pot:0,drawer:0,note:0,paw:[],frame:0,code:[0,0,0,0],safe:0,cat:0,door:0,sec:0,hint:0});
+  let S=def(),best=0,sel=null,ui=null,msg='',flash=0;try{const j=JSON.parse(localStorage.getItem(KEY+'-esc')||'null');if(j&&j.v===1)S=Object.assign(def(),j);best=+localStorage.getItem(KEY+'-escbest')||0}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY+'-esc',JSON.stringify(S))}catch(e){}};const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  function say(s){msg=s;$('eMsg').textContent=s;draw()}
+  function inv(){const el=$('eInv');el.innerHTML=S.inv.length?'':'<i>아직 아무것도 없어요.</i>';S.inv.forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=ITEMS[k];if(sel===k)b.className='on';b.onclick=()=>{sel=sel===k?null:k;inv();say(sel?ITEMS[k]+'을(를) 손에 들었어요. 쓸 곳을 눌러 보세요.':'손에 든 것을 내려놨어요.')};el.appendChild(b)});
+    $('eTime').textContent=S.on||S.door?mmss(S.sec)+(best?' · 최고 '+mmss(best):''):best?'최고 '+mmss(best):'';$('eStart').textContent=S.door?'다시 하기':S.on?'진행 중…':'시작!'}
+  const get=k=>{if(!S.inv.includes(k))S.inv.push(k);inv()},use=k=>{S.inv=S.inv.filter(x=>x!==k);sel=null;inv()};
+  /* --- 그림 --- */
+  function room(t){B(0,0,260,120,'#e9dcf5');for(let x=6;x<260;x+=12)B(x,0,1,92,'#dccbee');B(0,0,260,6,'#8a6fb0');B(0,6,260,1,I);B(0,88,260,4,'#fff8ef');B(0,88,260,1,I);B(0,92,260,28,'#c9a577');B(0,92,260,1,I);for(let x=0;x<260;x+=26)B(x,93,1,27,'#b38a5c');B(0,104,260,1,'#b38a5c');
+    /* 러그 */B(96,98,64,10,'#ff9db8');B(98,100,60,6,'#ffd0de');B(96,98,64,1,I);B(96,107,64,1,I);
+    /* 창문 */B(58,18,34,30,I);B(60,20,30,26,'#2c2550');B(74,20,2,26,I);B(60,32,30,2,I);B(64,24,2,2,'#fff');B(82,38,1,1,'#fff');B(80,23,5,5,'#fff6c8');B(56,48,38,2,I);
+    /* 시계: 3시 40분 */B(168,12,20,20,I);B(170,14,16,16,'#fffdf6');B(177,15,2,1,I);B(177,28,2,1,I);B(171,21,1,2,I);B(184,21,1,2,I);B(178,22,4,1,I);B(181,22,1,1,I);/* 시침 → 3과 4 사이 */B(178,21,2,2,I);B(174,24,4,1,'#e8456b');B(172,25,3,1,'#e8456b');B(171,26,2,1,'#e8456b');
+    /* 책장 */B(6,32,44,60,I);B(8,34,40,56,'#b98363');[46,62,78].forEach(y=>B(8,y,40,2,'#8a5a44'));
+    const bk=[['#8d8197',3],[PAW[2][0],4],['#fff8ef',2],[PAW[3][0],4],['#8d8197',2],[PAW[0][0],4],['#fff8ef',3],[PAW[1][0],4],['#8d8197',3]];let bx=10;bk.forEach(([c,w])=>{B(bx,50,w,12,I);B(bx,51,w-1,11,c);bx+=w+1});B(10,66,12,12,'#a3cdf5');B(24,70,8,8,'#ffd0de');B(34,68,12,10,'#9ad08a');B(12,82,30,8,'#e9dcc6');B(10,38,10,8,'#ffd36e');B(24,40,14,6,'#cdb8f5');
+    /* 고양이 */if(S.cat<2){const z=Math.floor(t/800)%3;B(14,26,22,6,'#2b2533');B(16,24,18,2,'#2b2533');B(30,22,8,8,'#2b2533');B(30,20,2,2,'#2b2533');B(36,20,2,2,'#2b2533');B(10,29,5,3,'#2b2533');B(32,26,2,1,'#5b4f68');B(35,26,2,1,'#5b4f68');txt('z',40+z*2,20-z*3,'#8d8197')}
+    else{/* 내려와서 먹는 중 */B(54,84,14,6,'#2b2533');B(66,82,8,8,'#2b2533');B(66,80,2,2,'#2b2533');B(72,80,2,2,'#2b2533');B(52,80,2,6,'#2b2533');B(76,88,6,3,'#a3cdf5');if(!S.inv.includes('key2')&&!S.door&&S.cat===2){B(22,29,6,2,'#ffd36e');B(26,28,3,4,'#ffd36e');if(Math.floor(t/400)%2)B(24,25,1,2,'#fff')}}
+    /* 서랍장 */B(56,66,36,26,I);B(58,68,32,22,'#c98f6b');B(58,78,32,1,'#8a5a44');B(72,72,4,2,'#ffd36e');B(72,83,4,2,'#ffd36e');if(S.drawer){B(56,70,36,9,I);B(58,72,32,7,'#e3b48f');B(58,72,32,1,'#8a5a44')}B(68,58,2,8,I);B(63,52,12,7,'#ffd36e');B(62,58,14,1,I);
+    /* 액자·금고 */if(!S.frame){B(106,28,38,28,I);B(108,30,34,24,'#fff8ef');B(110,32,30,20,'#bfe3ff');B(110,44,30,8,'#9ad08a');B(118,38,8,8,'#2b2533');B(118,36,2,2,'#2b2533');B(124,36,2,2,'#2b2533');B(132,34,4,4,'#fff6c8')}
+    else{B(98,26,10,30,I);B(99,27,8,28,'#fff8ef');B(108,28,36,28,I);B(110,30,32,24,'#8d8197');B(112,32,28,20,S.safe?'#3f3650':'#b8b0c4');if(!S.safe){B(116,36,20,8,I);B(117,37,18,6,'#2b2533');txt(S.code.join(''),126,42.5,'#7fd6c2',"700 11px 'Galmuri11'");B(124,46,4,4,'#ffd36e')}else if(!S.inv.includes('fish')&&S.cat<1&&S.safe===1){B(120,42,12,8,'#a3cdf5');B(120,42,12,2,'#e9e2f5');B(123,45,6,3,'#ff9db8')}}
+    /* 발바닥 단추 */B(156,38,44,16,I);B(158,40,40,12,'#fff8ef');PAW.forEach((p,i)=>{const x=160+i*10,dn=S.paw.includes(i)&&!S.frame;B(x,42+(dn?1:0),8,8,I);B(x+1,43+(dn?1:0),6,6,p[0]);B(x+2,44+(dn?1:0),1,1,'#fff');B(x+3,46+(dn?1:0),2,2,'#ffffff99')});if(S.frame)B(158,53,40,1,'#7fd6c2');
+    /* 소파 */B(98,68,56,24,I);B(100,70,52,12,'#ff9db8');B(100,70,52,2,'#ffc2d4');B(98,78,8,12,'#f58fb0');B(146,78,8,12,'#f58fb0');B(106,80,40,6,'#ffd0de');B(104,86,44,5,'#2b2533');if(S.note)B(120,87,10,3,'#fffdf6');B(100,90,4,2,I);B(148,90,4,2,I);
+    /* 화분 */B(200,78,14,14,I);B(201,79,12,12,'#e08a5c');B(201,79,12,2,'#f0a878');B(203,66,2,12,'#6fb866');B(207,62,2,16,'#6fb866');B(210,68,2,10,'#6fb866');B(200,64,5,4,'#8fd07e');B(206,58,5,5,'#8fd07e');B(211,65,4,4,'#8fd07e');if(S.pot)B(204,79,6,1,'#8a5a44');
+    /* 문 */B(220,40,30,52,I);if(S.door){B(222,42,26,50,'#2c2550');B(226,50,2,2,'#fff');B(238,60,1,1,'#fff');B(244,42,6,50,'#c98f6b')}else{B(222,42,26,50,'#c98f6b');B(225,46,20,18,'#b3784f');B(225,68,20,20,'#b3784f');B(243,66,3,3,'#ffd36e');B(243,70,2,4,I)}}
+  function draw(){const t=performance.now();T.setTransform(1,0,0,1,0,0);T.clearRect(0,0,520,240);room(t);
+    if(msg&&!ui&&S.on){B(0,108,260,12,'rgba(43,37,51,.72)');txt(msg.length>40?msg.slice(0,39)+'…':msg,130,116.5,'#fff')}
+    if(ui==='safe'){B(0,0,260,120,'rgba(43,37,51,.6)');B(70,18,120,84,I);B(72,20,116,80,'#b8b0c4');B(72,20,116,12,'#8d8197');txt('"시간이 멈춘 순간"',130,29,'#fff',"700 11px 'Galmuri11'");S.code.forEach((d,i)=>{const x=82+i*25;B(x,38,20,10,'#8d8197');txt('▲',x+10,46,'#fff');B(x,50,20,22,I);B(x+1,51,18,20,'#2b2533');txt(String(d),x+10,66,'#7fd6c2',"700 18px 'Galmuri11'");B(x,74,20,10,'#8d8197');txt('▼',x+10,82,'#fff')});B(108,87,44,11,I);B(109,88,42,9,'#ffd36e');txt('열기',130,95.5,I,"700 11px 'Galmuri11'")}
+    if(flash>0){T.fillStyle='rgba(255,246,200,'+flash*.5+')';T.fillRect(0,0,520,240)}
+    if(S.door){B(0,0,260,120,'rgba(43,37,51,.55)');txt('탈출 성공!',130,52,'#ffe066',"700 20px 'Galmuri11'");txt('걸린 시간 '+mmss(S.sec)+(best?' · 최고 기록 '+mmss(best):''),130,68,'#fff');txt('고양이도 배부르고, 문도 열렸어요.',130,82,'#fff')}
+    else if(!S.on){B(0,0,260,120,'rgba(43,37,51,.55)');txt('잠긴 다락방',130,52,'#fff',"700 18px 'Galmuri11'");txt('눈을 떠 보니 문이 잠겨 있어요. 물건을 눌러 단서를 찾아요.',130,68,'#fff')}}
+  const inr=(x,y,a,b,w,h)=>x>=a&&x<a+w&&y>=b&&y<b+h;
+  function click(x,y){if(S.door)return;if(!S.on){start();return}
+    if(ui==='safe'){if(!inr(x,y,70,18,120,84)){ui=null;draw();return}for(let i=0;i<4;i++){const bx=82+i*25;if(inr(x,y,bx,36,20,24)){S.code[i]=(S.code[i]+1)%10;save();draw();return}if(inr(x,y,bx,60,20,26)){S.code[i]=(S.code[i]+9)%10;save();draw();return}}
+      if(inr(x,y,104,85,52,15)){if(S.code.join('')===CODE){S.safe=1;ui=null;save();flash=1;say('철컥! 금고가 열렸어요. 안에 생선 통조림이 있어요.')}else say('꿈쩍도 안 해요. 숫자가 틀린 것 같아요.')}return}
+    const s=sel;
+    if(inr(x,y,220,40,30,52)){if(s==='key2'){use('key2');S.door=1;S.on=0;if(!best||S.sec<best){best=S.sec;try{localStorage.setItem(KEY+'-escbest',best)}catch(e){}}save();inv();flash=1;say('문 열쇠가 딱 맞아요. 문이 열렸어요!')}else say(s?'이걸로는 문이 안 열려요.':'문이 잠겨 있어요. 열쇠 구멍이 꽤 커요.');return}
+    if(inr(x,y,198,56,20,36)){if(!S.pot){S.pot=1;get('key1');save();say('화분 흙 속에서 작은 열쇠를 찾았어요!')}else say('흙을 다시 덮어 줬어요.');return}
+    if(inr(x,y,56,50,36,42)){if(y<66){say('따뜻한 스탠드예요. 켜져 있어요.');return}if(S.drawer){say('서랍은 이제 비어 있어요.')}else if(s==='key1'){use('key1');S.drawer=1;get('light');save();say('서랍이 열렸어요. 안에서 손전등을 찾았어요!')}else say(s?'이걸로는 안 열려요.':'서랍이 잠겨 있어요. 작은 열쇠 구멍이 있어요.');return}
+    if(inr(x,y,156,38,44,16)){if(S.frame){say('단추 아래에 초록 불이 켜져 있어요.');return}const i=Math.max(0,Math.min(3,Math.floor((x-160)/10)));if(S.paw.includes(i)){say('이미 눌린 단추예요.');return}S.paw.push(i);if(S.paw.length<4){say(PAW[i][1]+' 발바닥을 눌렀어요. ('+S.paw.length+'/4)')}else if(S.paw.join()===ORDER.join()){S.frame=1;flash=1;save();say('딸깍! 소파 위 액자가 옆으로 열렸어요. 뒤에 금고가 있어요!')}else{S.paw=[];say('삐빅. 단추가 전부 다시 올라왔어요. 순서가 틀렸나 봐요.')}save();return}
+    if(inr(x,y,168,12,20,20)){say('벽시계가 3시 40분에 멈춰 있어요.');return}
+    if(inr(x,y,98,26,48,32)){if(!S.frame)say('고양이 그림 액자예요. 벽에 딱 붙어서 안 움직여요.');else if(!S.safe){ui='safe';draw()}else if(!S.inv.includes('fish')&&S.cat<1){get('fish');S.safe=2;save();say('생선 통조림을 챙겼어요. 누가 좋아할까요?')}else say('금고는 비었어요.');return}
+    if(inr(x,y,98,66,56,26)){if(S.note)say('쪽지: "발바닥은 책 순서대로."');else if(s==='light'){S.note=1;save();say('손전등으로 비추니 쪽지가 있어요! "발바닥은 책 순서대로."')}else say('소파 밑이 어두워서 아무것도 안 보여요.');return}
+    if(inr(x,y,6,18,44,16)||(S.cat>=2&&inr(x,y,50,78,34,14))){if(S.cat>=2){if(S.cat===2&&inr(x,y,6,18,44,16)&&!S.inv.includes('key2')){get('key2');S.cat=3;save();say('고양이가 깔고 자던 자리에 문 열쇠가 있었어요!')}else say('고양이가 냠냠 먹고 있어요.');return}
+      if(s==='fish'){use('fish');S.cat=2;save();flash=.6;say('고양이가 번쩍 눈을 뜨고 내려왔어요! 책장 위에 뭔가 반짝여요.')}else say(s?'고양이는 관심이 없어요. 쿨쿨.':'고양이가 책장 위에서 자고 있어요. 뭔가를 깔고 있는 것 같아요.');return}
+    if(inr(x,y,6,32,44,60)){say(y<64&&y>48?'책이 꽂혀 있어요. 색깔 있는 책은 민트, 보라, 분홍, 노랑 순서예요.':'책장이에요. 잡동사니가 가득해요.');return}
+    if(inr(x,y,58,18,34,30)){say('창밖은 밤이에요. 창문은 열리지 않아요.');return}
+    if(inr(x,y,96,98,64,10)){say('폭신한 러그예요. 밑에는 아무것도 없어요.');return}
+    say('별다른 건 없어요.')}
+  function hint(){if(!S.on){say('먼저 시작을 눌러요.');return}S.hint++;save();say('힌트: '+(!S.pot?'오른쪽 화분을 살펴봐요.':!S.drawer?'작은 열쇠를 가방에서 고르고 서랍을 눌러요.':!S.note?'손전등을 고르고 소파를 눌러요.':!S.frame?'책장의 색깔 책 순서(민트, 보라, 분홍, 노랑)대로 발바닥 단추를 눌러요.':!S.safe?'금고 숫자는 시계가 멈춘 시간이에요. 3시 40분 → 0340.':S.safe===1&&!S.inv.includes('fish')&&S.cat<1?'열린 금고에서 통조림을 꺼내요.':S.cat<2?'통조림을 고르고 자는 고양이를 눌러요.':!S.inv.includes('key2')?'고양이가 있던 책장 위를 눌러요.':'문 열쇠를 고르고 문을 눌러요.'))}
+  function start(){if(S.door){S=def()}S.on=1;sel=null;ui=null;save();inv();say('문이 잠겨 있어요. 방 안을 구석구석 눌러 봐요.')}
+  cv.addEventListener('pointerdown',ev=>{ev.preventDefault();const r=cv.getBoundingClientRect();click((ev.clientX-r.left)/r.width*260,(ev.clientY-r.top)/r.height*120)});
+  $('eStart').onclick=()=>{if(S.on)say('이미 진행 중이에요. 방 안을 눌러 봐요.');else start()};$('eHint').onclick=hint;
+  $('eNew').onclick=()=>{S=def();sel=null;ui=null;msg='';save();inv();$('eMsg').textContent='눈을 떠 보니 잠긴 다락방이에요. 물건을 눌러 단서를 찾고 문을 열어 나가요.';draw()};
+  setInterval(()=>{if(window.__gi!==TAB)return;if(S.on&&!S.door){S.sec++;if(S.sec%5===0)save();$('eTime').textContent=mmss(S.sec)+(best?' · 최고 '+mmss(best):'')}if(flash>0)flash=Math.max(0,flash-.5);draw()},1000);
+  setInterval(()=>{if(window.__gi===TAB&&flash>0){flash=Math.max(0,flash-.12);draw()}},60);
+  document.querySelectorAll('#gTabs button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(window.__gi===TAB)draw()},0)));
+  inv();$('eMsg').textContent=S.on?'이어서 해요. 방 안을 눌러 단서를 찾아요.':S.door?'탈출에 성공했어요! 다시 하려면 아래 단추를 눌러요.':'눈을 떠 보니 잠긴 다락방이에요. 물건을 눌러 단서를 찾고 문을 열어 나가요.';draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  window.__esc={get S(){return S},click,hint,sel:k=>{sel=k;inv()},get msg(){return msg}};
 })();
 
 }

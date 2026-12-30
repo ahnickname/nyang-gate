@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>덕담 편지함</title>
+<meta name="claude:search" content="시청자가 보낸 새해 덕담 편지를 열어 보는 편지함. 봉투를 누르면 편지가 펼쳐지고, 편지를 누르면 다음 편지로 넘어간다. 받은 편지 간직하기, 닉네임 가리기.">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="base.css">
+<style>
+body{min-height:100vh;background:linear-gradient(var(--sky1),var(--sky2) 70vh,var(--h1)) fixed}
+.wrap{max-width:1180px;margin:auto;padding:36px 28px 80px}
+.swt{display:flex;gap:6px;margin-bottom:18px}.swt button{display:flex;gap:7px;align-items:center;min-height:44px;padding:0 16px;border-radius:9px;background:rgba(8,18,30,.4);font-weight:600}.swt svg{width:16px;height:16px}.swt [aria-pressed=true]{background:rgba(255,255,255,.18)}
+h1{font:400 clamp(32px,4.4vw,50px)/1.2 Title,Batang,serif;margin:0}
+.sum{margin:6px 0 20px;opacity:.88}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;font-size:15px}
+.bar button{min-height:44px;padding:0 14px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(8,18,30,.35)}
+.bar [aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:transparent;font-weight:600}
+.box{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:34px 24px}
+.it{display:block;text-align:left;transition:transform .18s}.it:hover{transform:translateY(-5px) rotate(-.6deg)}
+.it .nm{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-top:10px;font-size:16px;font-weight:600}
+.it .nm small{font-weight:400;font-size:13px;opacity:.75;white-space:nowrap}
+.it .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .flap{z-index:1}.it .seal{z-index:2}
+.it.rd .env{opacity:.72}.it.rd .seal{display:none}.it.rd .flap{display:none}
+.it.rd .env::before{content:"";position:absolute;left:9%;right:9%;top:-9%;height:50%;background:var(--pc);border-radius:3px 3px 0 0;z-index:-1}.it.rd .env{isolation:isolate}
+.it.rd .env svg{z-index:0}
+.tag{position:absolute;right:8px;bottom:8px;z-index:3;font-size:13px;padding:2px 8px;border-radius:5px;background:rgba(8,18,30,.75)}
+.st{color:#ffd58a}
+.none{padding:60px 0;text-align:center;font-size:18px;opacity:.85}
+.view{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--h3) 90%,transparent);display:flex;flex-direction:column}
+.vs{flex:1;overflow:auto;display:grid;place-items:center;padding:28px 20px;cursor:pointer}
+.view .paper{width:min(680px,100%);padding:40px 48px 34px;--ln:50px;transform-origin:50% 0}
+.view .paper.f0{--fs:38px}.view .paper.f1{--fs:24px}.view .paper.f2{--fs:31px}
+.view .paper .body{white-space:pre-wrap;min-height:calc(var(--ln)*7)}
+.view .paper .art{width:168px;height:120px}.view .paper .to{padding:26px 180px 10px 0}
+.view .open{animation:op .5s cubic-bezier(.2,.8,.2,1)}@keyframes op{from{transform:scaleY(.08);opacity:.4}}
+.view .nx{animation:nx .3s ease-out}@keyframes nx{from{transform:translateX(46px) rotate(1deg);opacity:0}}
+.view .pvs{animation:pvs .3s ease-out}@keyframes pvs{from{transform:translateX(-46px) rotate(-1deg);opacity:0}}
+.warn{display:grid;gap:14px;place-items:center;text-align:center;min-height:300px}.warn button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid currentColor}
+.ft{display:flex;justify-content:center;align-items:center;gap:6px;padding:10px 12px 16px;font-size:15px}
+.ft button{white-space:nowrap;min-height:44px;padding:0 14px;border-radius:9px;background:rgba(255,255,255,.1)}.ft span{min-width:76px;text-align:center}
+@media(max-width:600px){.wrap{padding:24px 16px 60px}.box{grid-template-columns:1fr 1fr;gap:28px 14px}.view .paper{padding:26px 22px;--ln:42px}.view .paper.f0{--fs:32px}.view .paper.f1{--fs:20px}.view .paper.f2{--fs:27px}.view .paper .art{width:120px;height:86px}.vs{padding:14px}.ft [data-x=p],.ft [data-x=n]{display:none}.view .paper .to{padding:18px 122px 6px 0}.it .nm{display:block}.it .nm span,.it .nm small{display:block}}
+</style></head><body class="wn"><div class="wrap">
+<div class="swt" hidden></div><h1></h1><p class="sum"></p>
+<div class="bar"><button id="b-air" aria-pressed="true">방송용으로 보기</button><button id="b-new" aria-pressed="false">안 읽은 편지만</button><button id="b-star" aria-pressed="false">간직한 편지만</button><button id="b-name" aria-pressed="false">닉네임 가리기</button><button id="b-hid" aria-pressed="false">숨긴 편지 보기</button><button id="b-save">모두 저장하기</button></div>
+<div class="box"></div><p class="none" hidden></p></div>
+<script src="common.js"></script>
+<script>{
+// 주소의 #wn.열쇠 를 이 기기에만 저장하고, 주소창에서는 바로 지운다(방송에 비쳐도 안전하게)
+const keys=store.get('keys',{});
+function take(){const h=location.hash.match(/^#(wn|mu)\.([\w-]{60,})$/);if(!h)return null;keys[h[1]]=h[2];store.set('keys',keys);store.set('who',h[1]);history.replaceState(null,'',location.pathname+location.search);return h[1]}
+let who=take()||store.get('who',null);addEventListener('hashchange',()=>{if(take())location.reload()});
+if(!LIVE){keys.wn=keys.mu='demo'}
+if(!keys[who])who=Object.keys(keys)[0];
+const BAD=['시발','씨발','씨바','씨빨','시빨','쓰발','ㅅㅂ','ㅆㅂ','병신','븅신','빙신','ㅂㅅ','지랄','ㅈㄹ','좆','ㅈ같','존나','ㅈㄴ','개새','개색','새끼','ㅅㄲ','썅','쌍년','쌍놈','걸레','창녀','미친놈','미친년','또라이','닥쳐','꺼져','죽어','뒤져','뒈져','자살','느금','니애미','애미','엠창','섹스','야동','자지','보지','한남','한녀','일베','틀딱','fuck','shit','bitch','sex','porn','nigg','pussy'];
+const bad=l=>{const n=(l.n+l.m).toLowerCase().replace(/[\s.,!?~\-_*1]/g,'');return BAD.some(x=>n.includes(x))||/https?:|www\.|\d{2,3}[-. ]\d{3,4}[-. ]\d{4}/i.test(l.m)};
+const DEMO=[['별사탕','새해 복 많이 받아!\n올 한 해 방송 덕분에 퇴근길이 매일 기다려졌어. 힘든 날에도 켜 놓으면 웃게 되더라.\n2027년에는 하고 싶은 거 다 이루고, 아프지 말고, 오래오래 보자.',0,0,1],['호두과자','처음 방송 봤던 날이 아직도 기억나.\n그날 너무 웃어서 옆방에서 뭐 하냐고 물어봤거든ㅋㅋ\n새해에도 그렇게 웃겨 줘!',1,2,1],['겨울밤','채팅은 잘 안 치지만 늘 듣고 있어요.\n조용한 시청자도 응원하고 있다는 걸 알아주면 좋겠어요. 새해 복 많이 받으세요.',3,1,0],['감자전','새해에는 게임 운도 카드 운도 빵빵 터지길!\n지더라도 재밌으면 이긴 거야.',2,0,1],['모카','밥 잘 챙겨 먹기\n물 많이 마시기\n잠 푹 자기\n이 세 가지만 지켜 줘. 덕담 끝!',0,2,1],['구름빵','올해도 잘 부탁해 :)',1,0,1]];
+let L=[],F={air:store.get('air',true),new:false,star:false,name:store.get('name',false),hid:false},S,cur=-1,list=[],shown=null,cache={};
+const load=()=>S=Object.assign({r:{},s:{},h:{}},store.get('mk-'+who,{})),keep=()=>store.set('mk-'+who,S);
+let first=true;
+async function pull(){
+ if(!who)return;const w=who;let raw;
+ if(!LIVE){if(L.length)return;L=DEMO.map((d,i)=>({id:'d'+i,n:d[0],m:w==='mu'?d[1].replace('올 한 해 방송 덕분에 퇴근길이 매일 기다려졌어. 힘든 날에도 켜 놓으면 웃게 되더라.','데뷔 날만 손꼽아 기다리고 있어. 떨려도 괜찮아, 우리가 응원할게.').replace('처음 방송 봤던 날이 아직도 기억나.\n그날 너무 웃어서 옆방에서 뭐 하냐고 물어봤거든ㅋㅋ\n새해에도 그렇게 웃겨 줘!','첫 방송 때 꼭 갈게. 새해에 만나!').replace('채팅은 잘 안 치지만 늘 듣고 있어요.','채팅은 잘 못 치지만 꼭 보러 갈게요.'):d[1],p:d[2],f:d[3],a:d[4],t:Date.now()-i*4e6}));return draw()}
+ const seen=cache[w]=cache[w]||{};
+ try{const ks=Object.keys(seen).sort(),lastK=ks[ks.length-1];
+ const r=await fetch(DBU+w+'.json'+(lastK?`?orderBy="$key"&startAt="${lastK}"`:''));if(!r.ok)throw Error(r.status);raw=await r.json()||{}}
+ catch(e){if(w===who&&first)empty(/40[13]/.test(e.message)?'우체통이 아직 닫혀 있어요. Firebase 규칙을 게시하면 열려요.':'편지를 불러오지 못했어요. 인터넷을 확인하고 새로고침해 주세요.');return}
+ let pk;try{pk=await crypto.subtle.importKey('pkcs8',un64(keys[w]),EC,false,['deriveBits'])}catch(e){return empty('편지함 열쇠가 맞지 않아요. 받은 주소를 처음부터 끝까지 다시 열어 주세요.')}
+ for(const[id,v]of Object.entries(raw)){if(id in seen)continue;seen[id]=null;try{const o=await unlock(pk,v);if(typeof o.m==='string'&&typeof o.n==='string')seen[id]={id,n:o.n.slice(0,12),m:o.m.slice(0,500),p:[0,1,2,3].includes(o.p)?o.p:0,f:[0,1,2].includes(o.f)?o.f:0,a:o.a?1:0,t:+v.t||0}}catch(e){}}
+ if(w!==who)return;const n=Object.values(seen).filter(Boolean);if(!n.length&&Object.keys(seen).length)return empty('편지함 열쇠가 맞지 않아요. 받은 주소를 처음부터 끝까지 다시 열어 주세요.');if(!first&&n.length>L.length)toast(`새 편지가 ${n.length-L.length}통 왔어요`);
+ const ch=first||n.length!==L.length;L=n;first=false;if(ch)draw();
+}
+const empty=t=>{$('.box').textContent='';$('.none').hidden=false;$('.none').textContent=t};
+const nm=l=>F.name?l.n.slice(0,1)+'○'.repeat(Math.max(1,l.n.length-1)):l.n;
+function draw(){
+ document.body.className=who;$('h1').textContent=WHO[who].name+'에게 도착한 편지';
+ const priv=L.filter(l=>!l.a&&!S.h[l.id]).length,un=L.filter(l=>!S.r[l.id]&&!S.h[l.id]).length;
+ $('.sum').textContent=`모두 ${L.length}통, 안 읽은 편지 ${un}통`+(F.air&&priv?`. 혼자만 읽어 달라는 ${priv}통은 가려 뒀어요.`:'.');
+ for(const k of['air','new','star','name','hid'])$('#b-'+k).setAttribute('aria-pressed',F[k]);
+ list=L.filter(l=>F.hid?S.h[l.id]:!S.h[l.id]).filter(l=>(!F.air||l.a)&&(!F.new||!S.r[l.id])&&(!F.star||S.s[l.id])).sort((a,b)=>b.t-a.t);
+ const B=$('.box');B.textContent='';$('.none').hidden=!!list.length;
+ if(!list.length)$('.none').textContent=L.length?'여기에 보일 편지가 없어요.':'아직 도착한 편지가 없어요. 새 편지가 오면 여기 바로 나타나요.';
+ const PC=['#fbf3df','#ffe2cc','#e9e3f6','#33506a'];
+ list.forEach((l,i)=>{const b=document.createElement('button');b.className='it'+(S.r[l.id]?' rd':'');b.style.setProperty('--pc',PC[l.p]);
+ b.innerHTML=`<div class="env">${ENV}${FLAP}<div class="seal">${WHO[who].icon}</div>${l.a?'':'<div class="tag">혼자만 읽기</div>'}</div><div class="nm"><span></span><small></small></div>`;
+ $('.nm span',b).textContent=nm(l);$('.nm small',b).textContent=fmt(l.t);if(S.s[l.id]){const s=document.createElement('i');s.className='st';s.textContent=' ★';$('.nm span',b).append(s)}
+ b.onclick=()=>open(i,'open');B.append(b)});
+}
+function open(i,fx,ok){
+ if(i<0||i>=list.length){if(i>=list.length)toast('마지막 편지예요');return}
+ cur=i;const l=list[i];let V=$('.view');
+ if(!V){V=document.createElement('div');V.className='view';V.setAttribute('role','dialog');V.innerHTML='<div class="vs"></div><div class="ft"><button data-x="p">이전</button><span></span><button data-x="n">다음</button><button data-x="s"></button><button data-x="h"></button><button data-x="c">닫기</button></div>';document.body.append(V);document.body.style.overflow='hidden';
+  V.onclick=e=>{const x=e.target.closest('[data-x]')?.dataset.x,l=list[cur];
+   if(x==='c')return close();if(x==='p')return open(cur-1,'pvs');if(x==='n')return open(cur+1,'nx');
+   if(x==='o')return open(cur,'open',true);
+   if(x==='s'){S.s[l.id]?delete S.s[l.id]:S.s[l.id]=1;keep();return lab(l)}
+   if(x==='h'){const was=S.h[l.id];was?delete S.h[l.id]:S.h[l.id]=1;keep();toast(was?'다시 꺼냈어요':'숨겼어요. [숨긴 편지 보기]에서 다시 꺼낼 수 있어요');list.splice(cur,1);if(!list.length)return close();return open(Math.min(cur,list.length-1),'nx')}
+   if(e.target.closest('.vs')&&!getSelection().toString())open(cur+(e.clientX<innerWidth*.3?-1:1),e.clientX<innerWidth*.3?'pvs':'nx')};
+  let sx=null;V.addEventListener('touchstart',e=>sx=[e.touches[0].clientX,e.touches[0].clientY],{passive:true});V.addEventListener('touchend',e=>{if(!sx)return;const d=e.changedTouches[0].clientX-sx[0],dy=e.changedTouches[0].clientY-sx[1];sx=null;if(Math.abs(d)>50&&Math.abs(d)>Math.abs(dy)*1.5){e.preventDefault();open(cur+(d<0?1:-1),d<0?'nx':'pvs')}});
+ }
+ const box=$('.vs',V),p=document.createElement('div');p.className=`paper p${l.p} f${l.f} ${fx||''}`;
+ if(bad(l)&&!ok){p.className+=' warn';p.innerHTML='<div>거친 말이나 연락처가 들어 있을 수 있는 편지예요.<br>방송 중이라면 나중에 열어 보세요.</div><button data-x="o">그래도 열기</button>'}
+ else{p.innerHTML=`<div class="art">${ART[l.p]}</div><span class="to"></span><div class="body"></div><div class="from"><span class="date"></span><span class="f"></span></div>`;$('.to',p).textContent=WHO[who].name+'에게';$('.body',p).textContent=l.m;$('.date',p).textContent=fmt(l.t);$('.f',p).textContent=nm(l)+' 씀';if(!S.r[l.id]){S.r[l.id]=1;keep()}}
+ box.replaceChildren(p);box.scrollTop=0;$('.ft span',V).textContent=`${i+1} / ${list.length}`;lab(l);
+}
+const lab=l=>{const V=$('.view');$('[data-x=s]',V).textContent=S.s[l.id]?'★ 간직함':'☆ 간직하기';$('[data-x=h]',V).textContent=S.h[l.id]?'다시 꺼내기':'숨기기'};
+function close(){$('.view')?.remove();document.body.style.overflow='';draw()}
+addEventListener('keydown',e=>{if(!$('.view'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open(cur+1,'nx');if(e.key==='ArrowLeft')open(cur-1,'pvs')});
+for(const k of['air','new','star','name','hid'])$('#b-'+k).onclick=()=>{F[k]=!F[k];if(k==='air'||k==='name')store.set(k,F[k]);draw()};
+$('#b-save').onclick=()=>{if(!L.length)return toast('아직 저장할 편지가 없어요');if(!LIVE)return toast('미리보기에서는 저장이 안 돼요. 실제 편지함에서는 글 파일로 저장돼요');
+ const t=[...L].sort((a,b)=>a.t-b.t).map(l=>`${l.n} (${fmt(l.t)})${l.a?'':' [혼자만 읽기]'}\r\n${l.m.replace(/\n/g,'\r\n')}\r\n`).join('\r\n----------\r\n\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/plain'}));a.download=`${WHO[who].name}에게-온-덕담-편지.txt`;a.click();toast('받은 편지를 글 파일로 저장했어요')};
+function tabs(){const k=['wn','mu'].filter(w=>keys[w]),T=$('.swt');T.hidden=k.length<2;T.innerHTML=k.map(w=>`<button data-w="${w}" aria-pressed="${w===who}">${WHO[w].icon}${WHO[w].name}</button>`).join('')}
+$('.swt').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.w===who)return;who=b.dataset.w;store.set('who',who);first=true;L=[];load();tabs();draw();pull()};
+if(!who){$('h1').textContent='덕담 편지함';$('.bar').hidden=true;empty('이 편지함은 받는 사람만 열 수 있어요. 받은 편지함 주소로 들어와 주세요.')}
+else{load();tabs();document.body.className=who;$('h1').textContent=WHO[who].name+'에게 도착한 편지';pull();setInterval(()=>{if(!document.hidden)pull()},30000)}
+}</script></body></html>

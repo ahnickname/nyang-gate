@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새해 덕담 편지</title>
+<meta name="claude:search" content="웹냥이와 뮤리꽁에게 새해 덕담 편지를 쓰는 페이지. 옆으로 넘겨 받는 사람을 고르고, 편지지와 글씨를 골라 봉투에 넣어 보낸다. 해가 뜨는 화면과 달이 뜬 화면 두 가지.">
+<meta property="og:title" content="새해 덕담 편지"><meta property="og:description" content="웹냥이와 뮤리꽁에게 새해 덕담 한 장 써 주세요">
+<link rel="preload" as="font" type="font/woff2" href="a/title.woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="base.css">
+<style>
+.tabs{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);display:flex;padding:4px;border-radius:12px;background:rgba(8,18,30,.72);border:1px solid rgba(255,255,255,.14)}
+.tabs button{display:flex;align-items:center;gap:7px;height:44px;padding:0 18px;border-radius:9px;font-weight:600;color:#cfd6dd;white-space:nowrap}
+.tabs svg{width:17px;height:17px}.tabs [aria-selected=true]{background:rgba(255,255,255,.15);color:#fff}
+.pager{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.pager::-webkit-scrollbar{display:none}
+.side{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;min-height:100vh;background:linear-gradient(var(--sky1),var(--sky2) 48%,var(--sky3) 92%)}
+.in{position:relative;max-width:1160px;margin:auto;padding:88px 32px 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:0 48px}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 38%,var(--orb2),var(--orb) 72%);box-shadow:0 0 120px 10px color-mix(in srgb,var(--orb) 45%,transparent);width:min(43vw,520px);aspect-ratio:1;left:max(3vw,calc(50% - 590px));top:230px;animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(150px);opacity:.3}}
+.hills{position:absolute;left:0;bottom:0;width:100%;height:300px}
+.stars{position:absolute;inset:0 0 auto;width:100%;height:420px;opacity:.75}
+h1{font:400 clamp(32px,4.2vw,52px)/1.2 Title,Batang,serif;margin:14px 0 12px;text-wrap:balance}
+.lead{margin:0;max-width:30em;color:#f3e9dc;opacity:.92}
+.who{position:relative;display:flex;flex-direction:column}
+.fig{margin:auto auto 0;display:block;max-width:none;position:sticky;bottom:0}
+.wn .fig{width:min(100%,540px)}.mu .fig{width:min(100%,470px)}
+.figbox{position:relative;flex:1;display:flex;margin-bottom:-72px}
+.desk{position:relative}
+textarea.body{display:block;width:100%;border:0;resize:none;padding:0;margin:0;outline:0;min-height:calc(var(--ln)*8);overflow:hidden;color:var(--ink)}
+.from input{width:9em;max-width:52vw;border:0;border-bottom:1.5px dashed var(--rule);background:none;outline:0;font-family:inherit;font-size:inherit;line-height:1.2;text-align:right;color:var(--ink);padding:0 2px}
+.paper:focus-within{outline:2px solid color-mix(in srgb,var(--btn) 70%,transparent);outline-offset:4px}
+.paper ::placeholder{color:var(--ink);opacity:.42}
+.under{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 2px 0;font-size:14px}
+.under button{min-height:44px;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.tools{margin-top:6px;padding:16px 18px;border-radius:12px;background:rgba(8,18,30,.62);border:1px solid rgba(255,255,255,.12);display:grid;gap:14px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row>b{font-weight:500;font-size:14px;width:52px;color:#d6dce2}
+.sw{width:44px;height:44px;border-radius:7px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.ft{min-height:44px;padding:0 12px;border-radius:7px;font-size:15px;border:1px solid rgba(255,255,255,.2)}
+.row [aria-checked=true]{outline:2px solid var(--btn);outline-offset:2px}
+.air{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:15px}
+.air input{width:20px;height:20px;accent-color:var(--btn);flex:none;margin:0}
+.send{width:100%;min-height:56px;border-radius:10px;background:var(--btn);color:var(--btnink);font-weight:700;font-size:17px;transition:.15s}
+.send:hover{filter:brightness(1.06)}.send:active{transform:translateY(1px)}.send:disabled{opacity:.6}
+/* 보내는 장면 */
+.stage{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:color-mix(in srgb,var(--h3) 92%,transparent);animation:fd .3s}
+@keyframes fd{from{opacity:0}}
+.fly{width:min(76vw,360px);perspective:900px}
+.fly .env{box-shadow:none}
+.fly .flap{transform-origin:50% 0;transform:rotateX(180deg);animation:flap .5s 1.5s ease-in forwards;z-index:1}
+@keyframes flap{to{transform:rotateX(0)}}
+.fly .back{position:absolute;inset:0;background:var(--env3);border-radius:5px}
+.fly .card{position:absolute;left:7%;right:7%;top:6%;height:86%;overflow:hidden;padding:12px 16px;transform:translateY(-112%);animation:slip .8s .6s cubic-bezier(.5,0,.3,1) forwards;box-shadow:none}
+.fly .card i{display:block;height:1px;background:var(--rule);margin:15px 0}
+.fly .card .art{width:70px;height:50px}
+@keyframes slip{0%{transform:translateY(-112%)}100%{transform:none}}
+.fly .front{position:absolute;inset:0;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.fly .seal{animation:stamp .3s 2.05s cubic-bezier(.3,1.6,.5,1) both;z-index:3}
+@keyframes stamp{from{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+.fly.go{animation:go 1s .1s cubic-bezier(.6,-.2,.7,.4) forwards}
+@keyframes go{to{transform:translateY(-75vh) scale(.16) rotate(-14deg);opacity:0}}
+.done{text-align:center;padding:24px;max-width:460px;animation:fd .4s}
+.done h2{font:400 clamp(30px,6vw,42px)/1.25 Title,Batang,serif;margin:0 0 10px}
+.done .bt{display:grid;gap:10px;margin-top:24px}.done .bt button{min-height:50px;border-radius:10px;border:1px solid rgba(255,255,255,.3);font-weight:600}.done .bt .send{border:0}
+.pv{margin:12px 0 0;font-size:14px;opacity:.8}
+@media(max-width:900px){
+ .in{display:block;padding:76px 16px 48px;max-width:560px}
+ .who{text-align:center}h1{margin:12px 0 6px}.lead{font-size:15px;margin:auto}
+ .orb{width:300px;left:50%;margin-left:-150px;top:176px}
+ .figbox{margin:6px 0 0;height:264px;overflow:hidden;flex:none}
+ .fig{position:static;margin:0 auto}.wn .fig{width:292px;height:auto}.mu .fig{width:330px;height:auto}
+}
+</style></head><body>
+<nav class="tabs" role="tablist" aria-label="받는 사람"></nav>
+<main class="pager" id="pager"></main>
+<script src="common.js"></script>
+<script>{
+const IDEA={
+wn:['새해 복 많이 받아! 올해도 방송에서 많이 웃자.','올 한 해 네 방송 덕분에 퇴근길이 즐거웠어.','2027년에는 하고 싶은 거 다 이루는 해가 되길!','아프지 말고, 밥 잘 챙겨 먹고, 오래오래 보자.','처음 방송 봤던 날이 아직도 기억나.','새해에는 게임 운도 카드 운도 빵빵 터지길!'],
+mu:['새해 복 많이 받아! 데뷔 날을 손꼽아 기다리고 있어.','2027년은 뮤리꽁의 해가 될 거야.','떨려도 괜찮아. 우리가 응원하고 있을게.','아프지 말고, 천천히, 오래오래 함께하자.','첫 방송 때 꼭 갈게. 새해에 만나!','새해에는 좋은 일만 가득하길 바라.']};
+const SW=['#fbf3df','#ffc9a3','#c9bdea','#1d3247'],DEF={wn:0,mu:2},MAX=500,ids=['wn','mu'];
+const HILL='<svg class="hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--h1)" d="M0 150q150-90 330-40t330-50 330 40 450-60v260H0z"/><path fill="var(--h2)" d="M0 210q220-80 420-20t420-40 600-10v160H0z"/><path fill="var(--h3)" d="M0 262q260-60 520-14t520-20 400 0v72H0z"/></svg>';
+let sd=5;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+const stars=()=>'<svg class="stars" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true" fill="#fff6e0">'+Array.from({length:70},()=>`<circle cx="${rn()*1440|0}" cy="${rn()*rn()*420|0}" r="${(.7+rn()*1.3).toFixed(1)}" opacity="${(.3+rn()*.7).toFixed(2)}"/>`).join('')+'</svg>';
+$('.tabs').innerHTML=ids.map(w=>`<button role="tab" data-w="${w}">${WHO[w].icon}${WHO[w].name}</button>`).join('');
+$('#pager').innerHTML=ids.map(w=>{const n=WHO[w].name;return`<section class="side ${w}" id="s-${w}" data-w="${w}" aria-label="${n}에게 쓰기">${stars()}<div class="orb"></div>${HILL}<div class="in">
+<div class="who"><h1>${n}에게 새해 덕담을</h1><p class="lead">잠가서 보내니까 다른 시청자는 볼 수 없어요.</p><div class="figbox"><img class="fig" src="a/${w}.webp" alt="${n}" ${w==='wn'?'width="564" height="592"':'width="800" height="1060"'}></div></div>
+<form class="desk"><div class="paper"><div class="art"></div><span class="to">${n}에게</span>
+<textarea class="body" id="m-${w}" maxlength="${MAX}" aria-label="편지 내용" placeholder="새해 복 많이 받아!"></textarea>
+<div class="from"><span class="date">${fmt(Date.now())}</span><input id="n-${w}" maxlength="12" aria-label="닉네임" placeholder="닉네임" autocomplete="off"><span>씀</span></div></div>
+<div class="under"><button type="button" class="idea">첫 줄이 고민이면 눌러 보세요</button><span class="cnt"></span></div>
+<div class="tools"><div class="row" role="radiogroup" aria-label="편지지"><b>편지지</b>${PAPERS.map((p,i)=>`<button type="button" role="radio" class="sw" data-p="${i}" style="--c:${SW[i]}" aria-label="${p}" title="${p}"></button>`).join('')}</div>
+<div class="row" role="radiogroup" aria-label="글씨"><b>글씨</b>${FONTS.map((p,i)=>`<button type="button" role="radio" class="ft" data-f="${i}">${p}</button>`).join('')}</div>
+<label class="air"><input type="checkbox" id="a-${w}">방송에서 읽어도 괜찮아요</label>
+<button class="send">봉투에 넣어 보내기</button></div></form></div></section>`}).join('');
+const st=store.get('draft',{});let cur='wn',busy=false;
+function draw(w){const s=st[w],r=$('#s-'+w),p=$('.paper',r),t=$('textarea',r);
+ p.className=`paper p${s.p} f${s.f}`;$('.art',p).innerHTML=ART[s.p];
+ $$('[data-p]',r).forEach(b=>b.setAttribute('aria-checked',b.dataset.p==s.p));$$('[data-f]',r).forEach(b=>b.setAttribute('aria-checked',b.dataset.f==s.f));
+ $('.cnt',r).textContent=`${t.value.length} / ${MAX}`;fit(t)}
+function fit(t){t.style.height='0';const ln=parseFloat(getComputedStyle(t).lineHeight)||38;t.style.height=Math.max(8,Math.ceil((t.scrollHeight-4)/ln))*ln+'px'}
+const save=()=>store.set('draft',st);
+for(const w of ids){const s=st[w]=Object.assign({p:DEF[w],f:0,m:'',n:'',a:true},st[w]),r=$('#s-'+w),t=$('textarea',r),n=$('.from input',r),a=$('.air input',r);
+ t.value=s.m;n.value=s.n;a.checked=s.a;let ix=0,last='';
+ t.oninput=()=>{s.m=t.value;$('.cnt',r).textContent=`${t.value.length} / ${MAX}`;fit(t);save()};
+ n.oninput=()=>{s.n=n.value;save()};a.onchange=()=>{s.a=a.checked;save()};
+ $('.idea',r).onclick=()=>{const x=IDEA[w][ix++%IDEA[w].length];let v=t.value;v=last&&v.startsWith(last)?x+v.slice(last.length):x+(v?'\n'+v:'');t.value=v.slice(0,MAX);last=x;t.oninput();$('.idea',r).textContent='다른 첫 줄 보기'};
+ r.addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-f]');if(!b)return;if(b.dataset.p)s.p=+b.dataset.p;else s.f=+b.dataset.f;draw(w);save()});
+ $('form',r).onsubmit=e=>{e.preventDefault();send(w)};draw(w)}
+document.fonts?.ready.then(()=>ids.forEach(draw));document.fonts?.addEventListener?.('loadingdone',()=>ids.forEach(w=>fit($('#m-'+w))));
+addEventListener('resize',()=>ids.forEach(w=>fit($('#m-'+w))));
+const pg=$('#pager');
+function go(w,smooth=true){pg.scrollTo({left:ids.indexOf(w)*pg.clientWidth,behavior:smooth?'smooth':'instant'})}
+function mark(w){cur=w;$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.w===w))}
+$('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){go(b.dataset.w);scrollTo({top:0,behavior:'smooth'})}};
+pg.addEventListener('scroll',()=>mark(ids[Math.round(pg.scrollLeft/pg.clientWidth)]||'wn'),{passive:true});
+addEventListener('resize',()=>go(cur,false));
+const first=Q.get('to')==='mu'||location.hash==='#mu'?'mu':'wn';mark(first);if(first==='mu')requestAnimationFrame(()=>go('mu',false));
+async function post(w,s,m,n){
+ const key=Date.now().toString(36).padStart(9,'0')+b64(crypto.getRandomValues(new Uint8Array(9))).slice(0,11);
+ const box=await lock(w,{m,n,p:s.p,f:s.f,a:s.a?1:0});
+ if(!LIVE)return;
+ const c=new AbortController(),to=setTimeout(()=>c.abort(),12000);
+ const r=await fetch(`${DBU}${w}/${key}.json?print=silent`,{method:'PUT',body:JSON.stringify({...box,t:{'.sv':'timestamp'}}),signal:c.signal}).finally(()=>clearTimeout(to));
+ if(!r.ok)throw Error(r.status);
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function send(w){if(busy)return;const s=st[w],r=$('#s-'+w),m=s.m.trim(),n=s.n.trim(),t=$('textarea',r);
+ if(!m){t.focus();return toast('편지 내용을 한 줄이라도 써 주세요')}
+ if(!n){$('.from input',r).focus();return toast('누가 쓴 편지인지 닉네임을 적어 주세요')}
+ const now=Date.now(),log=store.get('sent',[]).filter(x=>now-x.t<864e5);
+ if(log.length&&now-log[log.length-1].t<15000)return toast('조금만 쉬었다가 보내 주세요');
+ if(log.filter(x=>x.w===w).length>=10)return toast('오늘은 많이 보냈어요. 내일 또 써 주세요');
+ busy=true;const S=document.createElement('div');S.className='stage '+w;
+ S.innerHTML=`<div class="fly"><div class="env"><div class="back"></div>${FLAP}<div class="paper card p${s.p}"><div class="art">${ART[s.p]}</div>${'<i></i>'.repeat(9)}</div><div class="front">${ENV}</div><div class="seal">${WHO[w].icon}</div></div></div>`;
+ // 덮개는 닫힌 뒤 앞으로 와야 한다
+ setTimeout(()=>{const f=$('.flap',S);if(f)f.style.zIndex=2},1750);
+ document.body.append(S);document.activeElement?.blur?.();
+ let err=null;await Promise.all([post(w,s,m,n).catch(e=>err=e),wait(2550)]);
+ if(err){S.remove();busy=false;return toast(/40[13]/.test(err.message)?'우체통을 아직 여는 중이에요. 쓴 글은 그대로 남아 있어요':'보내지 못했어요. 인터넷을 확인하고 다시 눌러 주세요. 쓴 글은 그대로 있어요')}
+ log.push({t:Date.now(),w});store.set('sent',log);
+ const copy={m,n,p:s.p,f:s.f};s.m='';save();t.value='';draw(w);
+ $('.fly',S).classList.add('go');await wait(1000);
+ const o=w==='wn'?'mu':'wn';
+ S.innerHTML=`<div class="done"><h2>${WHO[w].name}에게 갔어요</h2><div>고마워요. 새해 복 많이 받으세요!</div>${LIVE?'':'<p class="pv">미리보기라서 실제로 보내지지는 않았어요.</p>'}<div class="bt"><button class="send" data-x="o">${WHO[o].name}에게도 쓰기</button>${LIVE?'<button data-x="p">내 편지 사진으로 간직하기</button>':''}<button data-x="c">닫기</button></div></div>`;
+ $('[data-x]',S).focus();
+ const close=()=>{S.remove();busy=false;removeEventListener('keydown',esc)},esc=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc);
+ S.onclick=e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(x==='c')close();if(x==='o'){close();go(o);scrollTo({top:0})}if(x==='p')photo(w,copy)};
+}
+async function photo(w,c){ // 편지 한 장을 그림으로
+ const el=document.createElement('div');el.className=`paper p${c.p} f${c.f}`;document.body.append(el);const cs=getComputedStyle(el),col=k=>cs.getPropertyValue(k).trim(),fam=col('--hand'),fs=parseFloat(col('--fs'))*2,bg=col('--pbg'),ink=col('--ink'),rule=col('--rule'),deco=col('--deco');el.remove();
+ await document.fonts.load(`${fs}px ${fam.split(',')[0]}`,c.m+c.n+WHO[w].name).catch(()=>{});
+ const W=1080,P=84,L=80,g=document.createElement('canvas').getContext('2d');g.font=`${fs}px ${fam}`;
+ const ls=[];for(const q of c.m.split('\n')){let l='';for(const ch of q){if(g.measureText(l+ch).width>W-P*2){const i=l.lastIndexOf(' ');if(i>l.length*.6){ls.push(l.slice(0,i));l=l.slice(i+1)+ch}else{ls.push(l);l=ch}}else l+=ch}ls.push(l)}
+ const N=Math.max(8,ls.length),D=56,H=P+D+L*(N+2)+P+20;g.canvas.width=W;g.canvas.height=H;g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const img=u=>new Promise((a,b)=>{const i=new Image;i.onload=()=>a(i);i.onerror=b;i.src=u});
+ try{const h=await img('a/hanji.webp');for(let y=0;y<H;y+=1024)for(let x=0;x<W;x+=1024)g.drawImage(h,x,y,1024,1024);
+ g.drawImage(await img('data:image/svg+xml,'+encodeURIComponent(ART[c.p].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="256" height="184" ').replaceAll('currentColor',deco))),W-300,28)}catch(e){}
+ g.font=`${fs}px ${fam}`;g.fillStyle=ink;g.textBaseline='middle';g.fillText(WHO[w].name+'에게',P,P+D/2+L/2);
+ for(let i=0;i<N;i++){const y=P+D+L*(i+1);g.fillStyle=rule;g.fillRect(P,y+L-2,W-P*2,2);g.fillStyle=ink;g.fillText(ls[i]||'',P,y+L/2)}
+ g.textAlign='right';g.fillText(c.n+' 씀',W-P,P+D+L*(N+1)+L/2+16);
+ g.canvas.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`${WHO[w].name}에게-새해-덕담.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+}
+}</script></body></html>

@@ -11,7 +11,7 @@
 .tabs svg{width:17px;height:17px}.tabs [aria-selected=true]{background:rgba(255,255,255,.15);color:#fff}
 .pager{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.pager::-webkit-scrollbar{display:none}
 .side{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;min-height:100vh;background:linear-gradient(var(--sky1),var(--sky2) 48%,var(--sky3) 92%)}
-.in{position:relative;max-width:1160px;margin:auto;padding:88px 32px 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:0 48px}
+.in{position:relative;min-height:100vh;max-width:1160px;margin:auto;padding:88px 32px 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:0 48px}
 .orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 38%,var(--orb2),var(--orb) 72%);box-shadow:0 0 120px 10px color-mix(in srgb,var(--orb) 45%,transparent);width:min(43vw,520px);aspect-ratio:1;left:max(3vw,calc(50% - 590px));top:230px;animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{transform:translateY(150px);opacity:.3}}
 .hills{position:absolute;left:0;bottom:0;width:100%;height:300px}
@@ -19,7 +19,7 @@
 h1{font:400 clamp(32px,4.2vw,52px)/1.2 Title,Batang,serif;margin:14px 0 12px;text-wrap:balance}
 .lead{margin:0;max-width:30em;color:#f3e9dc;opacity:.92}
 .who{position:relative;display:flex;flex-direction:column}
-.fig{margin:auto auto 0;display:block;max-width:none;position:sticky;bottom:0}
+.fig{margin:auto auto 0;display:block;height:auto;max-width:none;position:sticky;bottom:0}
 .wn .fig{width:min(100%,540px)}.mu .fig{width:min(100%,470px)}
 .figbox{position:relative;flex:1;display:flex;margin-bottom:-72px}
 .desk{position:relative}
@@ -62,10 +62,11 @@ textarea.body{display:block;width:100%;border:0;resize:none;padding:0;margin:0;o
 @media(max-width:900px){
  .in{display:block;padding:76px 16px 48px;max-width:560px}
  .who{text-align:center}h1{margin:12px 0 6px}.lead{font-size:15px;margin:auto}
- .orb{width:300px;left:50%;margin-left:-150px;top:176px}
- .figbox{margin:6px 0 0;height:264px;overflow:hidden;flex:none}
- .fig{position:static;margin:0 auto}.wn .fig{width:292px;height:auto}.mu .fig{width:330px;height:auto}
+ .orb{width:310px;left:50%;margin-left:-155px;top:186px}
+ .figbox{margin:6px -16px 0;height:300px;overflow:hidden;flex:none;justify-content:center;align-items:flex-start}
+ .fig{position:static;margin:0;flex:none}.wn .fig{width:318px;height:auto}.mu .fig{width:390px;height:auto}
 }
+@media(max-width:345px){h1{font-size:26px}}
 </style></head><body>
 <nav class="tabs" role="tablist" aria-label="받는 사람"></nav>
 <main class="pager" id="pager"></main>

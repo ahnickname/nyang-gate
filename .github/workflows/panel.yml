@@ -16,10 +16,10 @@ jobs:
       - run: pip install pillow==11.0.0
       - run: python tools/panel.py
       - run: |
-          if ! git diff --quiet -- panel.png; then
+          if [ -n "$(git status --porcelain -- panel.png debut.png)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add panel.png
+            git add panel.png debut.png
             git commit -m "일정 그림 자동 갱신"
             git push
           fi

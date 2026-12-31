@@ -161,4 +161,36 @@ def main():
     im.save(OUT)
 
 
+
+def debut():
+    # 맨 위 띠(debut.png): 데뷔 날짜와 남은 날
+    today = datetime.datetime.now(KST).date()
+    if len(sys.argv) > 1:
+        today = day(sys.argv[1])
+    dd = datetime.date(2027, 2, 6)
+    left = (dd - today).days
+    im = Image.new('RGB', (W, 64), '#1e1a34')
+    d = ImageDraw.Draw(im)
+    d.fontmode = '1'
+    d.rounded_rectangle((12, 8, W - 13, 55), 10, fill='#2b2647', outline='#c9b3ff', width=2)
+    if left > 0:
+        tag, note = 'D-%d' % left, '2027. 2. 6 (토) 오후 7시 · 치지직'
+    elif left == 0:
+        tag, note = '오늘!', '오늘 오후 7시 · 치지직에서 만나요'
+    else:
+        tag, note = '데뷔 완료', '치지직에서 만나요'
+    t1 = '뮤리꽁 데뷔'
+    w1, w2, w3 = d.textlength(t1, font=F22B), d.textlength(tag, font=F22B), d.textlength(note, font=F14)
+    x = (W - (w1 + 16 + w2 + 20 + w3)) // 2
+    d.text((x, 19), t1, font=F22B, fill='#e9dcff')
+    d.text((x + w1 + 16, 19), tag, font=F22B, fill='#ff9ec4')
+    d.text((x + w1 + 16 + w2 + 20, 26), note, font=F14, fill='#efeaff')
+    for sx in (30, W - 44):
+        d.rectangle((sx + 5, 24, sx + 8, 39), fill='#ffe08a')
+        d.rectangle((sx, 29, sx + 13, 34), fill='#ffe08a')
+        d.rectangle((sx + 3, 27, sx + 10, 36), fill='#ffe08a')
+    im.save(os.path.join(HERE, '..', 'debut.png'))
+
+
 main()
+debut()

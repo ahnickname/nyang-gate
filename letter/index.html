@@ -23,8 +23,8 @@ h1{font:400 clamp(32px,3.6vw,60px)/1.2 Title,Batang,serif;margin:auto 0 8px;text
 @keyframes rise{from{transform:translate(-50%,150px);opacity:.3}}
 .clip{position:absolute;inset:0;clip-path:inset(-80px -120px 0)}
 .fig{position:absolute;left:50%;max-width:none;height:auto}
-.wn .fig{width:calc(var(--fh)*.94);top:2%;transform:translateX(-46%)}
-.mu .fig{width:calc(var(--fh)*1.02);top:2%;transform:translateX(-50%)}
+.wn .fig{width:calc(var(--fh)*.9);top:0;transform:translateX(-51.5%)}
+.mu .fig{width:calc(var(--fh)*.67);top:0;transform:translateX(-51%)}
 .desk{position:relative;align-self:center;padding-bottom:28px}
 textarea.body{display:block;width:100%;border:0;resize:none;padding:0;margin:0;outline:0;min-height:calc(var(--ln)*8);overflow:hidden;color:var(--ink)}
 .from input{width:7em;max-width:52vw;height:1em;border:0;border-bottom:1.5px dashed var(--rule);border-radius:0;background:none;outline:0;font-family:inherit;font-size:inherit;line-height:1;text-align:right;color:var(--ink);padding:0 2px;margin:0}
@@ -68,7 +68,7 @@ textarea.body{display:block;width:100%;border:0;resize:none;padding:0;margin:0;o
  .in{display:block;min-height:0;padding:76px 16px 48px;max-width:560px}
  h1{margin:12px 0 6px}.lead{font-size:15px}
  .figbox{margin:6px 0 0}.desk{padding:0}
- .orb{width:310px;top:0}.wn .fig{width:318px;top:0}.mu .fig{width:390px;top:0}
+ .orb{width:310px;top:0}.wn .fig{width:326px;top:0}.mu .fig{width:262px;top:0}
 }
 @media(max-width:345px){h1{font-size:26px}}
 </style></head><body>
@@ -85,7 +85,7 @@ let sd=5;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
 const stars=()=>'<svg class="stars" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true" fill="#fff6e0">'+Array.from({length:70},()=>`<circle cx="${rn()*1440|0}" cy="${rn()*rn()*420|0}" r="${(.7+rn()*1.3).toFixed(1)}" opacity="${(.3+rn()*.7).toFixed(2)}"/>`).join('')+'</svg>';
 $('.tabs').innerHTML=ids.map(w=>`<button role="tab" data-w="${w}">${WHO[w].icon}${WHO[w].name}</button>`).join('');
 $('#pager').innerHTML=ids.map(w=>{const n=WHO[w].name;return`<section class="side ${w}" id="s-${w}" data-w="${w}" aria-label="${n}에게 쓰기">${stars()}${HILL}<div class="in">
-<div class="who"><h1>${n}에게 새해 덕담을</h1><p class="lead">잠가서 보내니까 다른 시청자는 볼 수 없어요.</p><div class="figbox"><div class="orb"></div><div class="clip"><img class="fig" src="a/${w}.webp" alt="${n}" ${w==='wn'?'width="564" height="592"':'width="800" height="1060"'}></div></div></div>
+<div class="who"><h1>${n}에게 새해 덕담을</h1><p class="lead">잠가서 보내니까 다른 시청자는 볼 수 없어요.</p><div class="figbox"><div class="orb"></div><div class="clip"><img class="fig" src="a/${w}2.webp" alt="${n}" ${w==='wn'?'width="732" height="840"':'width="576" height="923"'}></div></div></div>
 <form class="desk"><div class="paper"><div class="art"></div><span class="to">${n}에게</span>
 <textarea class="body" id="m-${w}" maxlength="${MAX}" aria-label="편지 내용" placeholder="새해 복 많이 받아!"></textarea>
 <div class="from"><span class="date">${fmt(Date.now())}</span><input id="n-${w}" maxlength="12" aria-label="닉네임" placeholder="닉네임" autocomplete="off"><span>씀</span></div></div>

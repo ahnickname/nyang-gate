@@ -10,21 +10,24 @@
 .tabs button{display:flex;align-items:center;gap:7px;height:44px;padding:0 18px;border-radius:9px;font-weight:600;color:#cfd6dd;white-space:nowrap}
 .tabs svg{width:17px;height:17px}.tabs [aria-selected=true]{background:rgba(255,255,255,.15);color:#fff}
 .pager{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.pager::-webkit-scrollbar{display:none}
-.side{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;min-height:100vh;background:linear-gradient(var(--sky1),var(--sky2) 48%,var(--sky3) 92%)}
-.in{position:relative;min-height:100vh;max-width:1160px;margin:auto;padding:88px 32px 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:0 48px}
-.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 38%,var(--orb2),var(--orb) 72%);box-shadow:0 0 120px 10px color-mix(in srgb,var(--orb) 45%,transparent);width:min(43vw,520px);aspect-ratio:1;left:max(3vw,calc(50% - 590px));top:230px;animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{transform:translateY(150px);opacity:.3}}
-.hills{position:absolute;left:0;bottom:0;width:100%;height:300px}
-.stars{position:absolute;inset:0 0 auto;width:100%;height:420px;opacity:.75}
-h1{font:400 clamp(32px,4.2vw,52px)/1.2 Title,Batang,serif;margin:14px 0 12px;text-wrap:balance}
-.lead{margin:0;max-width:30em;color:#f3e9dc;opacity:.92}
-.who{position:relative;display:flex;flex-direction:column}
-.fig{margin:auto auto 0;display:block;height:auto;max-width:none;position:sticky;bottom:0}
-.wn .fig{width:min(100%,540px)}.mu .fig{width:min(100%,470px)}
-.figbox{position:relative;flex:1;display:flex;margin-bottom:-72px}
-.desk{position:relative}
+.side{--H:max(100vh,800px);--fh:min(calc(var(--H)*.7),calc(var(--H) - 230px),44vw,760px);flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;isolation:isolate;overflow:hidden;min-height:var(--H);background:linear-gradient(var(--sky1),var(--sky2) 48%,var(--sky3) 92%)}
+.in{position:relative;min-height:var(--H);max-width:1600px;margin:auto;padding:84px clamp(24px,4vw,72px) 0;display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,40vw,600px);gap:0 clamp(28px,4vw,72px)}
+.hills{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:300px}
+.stars{position:absolute;z-index:-3;inset:0 0 auto;width:100%;height:420px;opacity:.75}
+h1{font:400 clamp(32px,3.6vw,60px)/1.2 Title,Batang,serif;margin:auto 0 8px;text-wrap:balance}
+.lead{margin:0;color:#f3e9dc;opacity:.92}
+/* 일러와 해·달은 같은 상자 안에서 가운데를 맞춘다. 크기는 화면 높이(--fh)를 따른다 */
+.who{display:flex;flex-direction:column;text-align:center}
+.figbox{position:relative;margin-top:30px;height:var(--fh)}
+.orb{position:absolute;z-index:-2;left:50%;top:-3%;width:min(calc(var(--fh)*.94),106%);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 38%,var(--orb2),var(--orb) 72%);box-shadow:0 0 120px 10px color-mix(in srgb,var(--orb) 45%,transparent);animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translate(-50%,150px);opacity:.3}}
+.clip{position:absolute;inset:0;clip-path:inset(-80px -120px 0)}
+.fig{position:absolute;left:50%;max-width:none;height:auto}
+.wn .fig{width:calc(var(--fh)*.94);top:2%;transform:translateX(-46%)}
+.mu .fig{width:calc(var(--fh)*1.02);top:2%;transform:translateX(-50%)}
+.desk{position:relative;align-self:center;padding-bottom:28px}
 textarea.body{display:block;width:100%;border:0;resize:none;padding:0;margin:0;outline:0;min-height:calc(var(--ln)*8);overflow:hidden;color:var(--ink)}
-.from input{width:9em;max-width:52vw;border:0;border-bottom:1.5px dashed var(--rule);background:none;outline:0;font-family:inherit;font-size:inherit;line-height:1.2;text-align:right;color:var(--ink);padding:0 2px}
+.from input{width:7em;max-width:52vw;height:1em;border:0;border-bottom:1.5px dashed var(--rule);border-radius:0;background:none;outline:0;font-family:inherit;font-size:inherit;line-height:1;text-align:right;color:var(--ink);padding:0 2px;margin:0}
 .paper:focus-within{outline:2px solid color-mix(in srgb,var(--btn) 70%,transparent);outline-offset:4px}
 .paper ::placeholder{color:var(--ink);opacity:.42}
 .under{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 2px 0;font-size:14px}
@@ -59,12 +62,13 @@ textarea.body{display:block;width:100%;border:0;resize:none;padding:0;margin:0;o
 .done h2{font:400 clamp(30px,6vw,42px)/1.25 Title,Batang,serif;margin:0 0 10px}
 .done .bt{display:grid;gap:10px;margin-top:24px}.done .bt button{min-height:50px;border-radius:10px;border:1px solid rgba(255,255,255,.3);font-weight:600}.done .bt .send{border:0}
 .pv{margin:12px 0 0;font-size:14px;opacity:.8}
+@media(min-width:1500px) and (min-height:960px){.desk .paper{--ln:44px;padding:30px 38px 26px}.desk .f0{--fs:34px}.desk .f1{--fs:21px}.desk .f2{--fs:28px}.desk .art{width:150px;height:108px}}
 @media(max-width:900px){
- .in{display:block;padding:76px 16px 48px;max-width:560px}
- .who{text-align:center}h1{margin:12px 0 6px}.lead{font-size:15px;margin:auto}
- .orb{width:310px;left:50%;margin-left:-155px;top:186px}
- .figbox{margin:6px -16px 0;height:300px;overflow:hidden;flex:none;justify-content:center;align-items:flex-start}
- .fig{position:static;margin:0;flex:none}.wn .fig{width:318px;height:auto}.mu .fig{width:390px;height:auto}
+ .side{--fh:300px;min-height:100vh}
+ .in{display:block;min-height:0;padding:76px 16px 48px;max-width:560px}
+ h1{margin:12px 0 6px}.lead{font-size:15px}
+ .figbox{margin:6px 0 0}.desk{padding:0}
+ .orb{width:310px;top:0}.wn .fig{width:318px;top:0}.mu .fig{width:390px;top:0}
 }
 @media(max-width:345px){h1{font-size:26px}}
 </style></head><body>
@@ -80,8 +84,8 @@ const HILL='<svg class="hills" viewBox="0 0 1440 300" preserveAspectRatio="none"
 let sd=5;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
 const stars=()=>'<svg class="stars" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true" fill="#fff6e0">'+Array.from({length:70},()=>`<circle cx="${rn()*1440|0}" cy="${rn()*rn()*420|0}" r="${(.7+rn()*1.3).toFixed(1)}" opacity="${(.3+rn()*.7).toFixed(2)}"/>`).join('')+'</svg>';
 $('.tabs').innerHTML=ids.map(w=>`<button role="tab" data-w="${w}">${WHO[w].icon}${WHO[w].name}</button>`).join('');
-$('#pager').innerHTML=ids.map(w=>{const n=WHO[w].name;return`<section class="side ${w}" id="s-${w}" data-w="${w}" aria-label="${n}에게 쓰기">${stars()}<div class="orb"></div>${HILL}<div class="in">
-<div class="who"><h1>${n}에게 새해 덕담을</h1><p class="lead">잠가서 보내니까 다른 시청자는 볼 수 없어요.</p><div class="figbox"><img class="fig" src="a/${w}.webp" alt="${n}" ${w==='wn'?'width="564" height="592"':'width="800" height="1060"'}></div></div>
+$('#pager').innerHTML=ids.map(w=>{const n=WHO[w].name;return`<section class="side ${w}" id="s-${w}" data-w="${w}" aria-label="${n}에게 쓰기">${stars()}${HILL}<div class="in">
+<div class="who"><h1>${n}에게 새해 덕담을</h1><p class="lead">잠가서 보내니까 다른 시청자는 볼 수 없어요.</p><div class="figbox"><div class="orb"></div><div class="clip"><img class="fig" src="a/${w}.webp" alt="${n}" ${w==='wn'?'width="564" height="592"':'width="800" height="1060"'}></div></div></div>
 <form class="desk"><div class="paper"><div class="art"></div><span class="to">${n}에게</span>
 <textarea class="body" id="m-${w}" maxlength="${MAX}" aria-label="편지 내용" placeholder="새해 복 많이 받아!"></textarea>
 <div class="from"><span class="date">${fmt(Date.now())}</span><input id="n-${w}" maxlength="12" aria-label="닉네임" placeholder="닉네임" autocomplete="off"><span>씀</span></div></div>

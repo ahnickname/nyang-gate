@@ -17,7 +17,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .paper.f1{--hand:Batang,Pret,serif;--fs:18.5px}
 .paper.f2{--hand:Gaegu,Pen,Pret,cursive;--fs:24px}
 .paper .to{line-height:var(--ln);display:block;padding:20px 140px 6px 0;position:relative;z-index:1}
-.paper .body{line-height:var(--ln);background:repeating-linear-gradient(transparent 0 calc(var(--ln) - 1px),var(--rule) calc(var(--ln) - 1px) var(--ln));position:relative;z-index:1}
+.paper .body{line-height:var(--ln);background:linear-gradient(to top,var(--rule) 1.5px,transparent 1.5px) 0 0/100% var(--ln);position:relative;z-index:1}
 .paper .from{display:flex;justify-content:flex-end;align-items:baseline;gap:8px;line-height:var(--ln);margin-top:10px;position:relative;z-index:1}
 .paper .art{position:absolute;right:14px;top:10px;width:128px;height:92px;color:var(--deco);pointer-events:none}
 .paper .date{font:500 13px/1 Pret;opacity:.62;margin-right:auto;letter-spacing:.02em}
